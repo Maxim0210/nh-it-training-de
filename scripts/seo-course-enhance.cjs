@@ -588,7 +588,7 @@ for (const name of fs.readdirSync('kurse').filter((f) => f.endsWith('.html'))) {
 apply('index.html', enhanceHome);
 apply('kursangebote.html', enhanceCatalog);
 for (const name of CITY_FILES) apply(name, (html) => enhanceCity(html, name, today));
-for (const name of TOPIC_FILES) apply(name, (html) => enhanceTopic(html, name.split('/').pop()));
+for (const name of TOPIC_FILES) apply(name, (html) => enhanceTopic(html, name));
 // Thin non-course pages stay reachable for visitors but out of the index and the sitemap.
 for (const name of NOINDEX_PAGES) apply(name, (html) => html.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${ROBOTS_NOINDEX}">`));
 

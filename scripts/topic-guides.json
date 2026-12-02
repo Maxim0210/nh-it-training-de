@@ -1174,5 +1174,310 @@
     "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2/PRINCE2-7-practitioner-3581"
    }
   ]
+ },
+ "arbeitsuchende": {
+  "file": "trainings/arbeitsuchende.html",
+  "anchor": "<div class=\"choice-card-grid\">",
+  "heading": "Kursführer: IT-Weiterbildung mit Bildungsgutschein von der Agentur für Arbeit",
+  "intro": "Sie sind arbeitsuchend gemeldet oder Ihnen droht Arbeitslosigkeit, und Sie möchten mit einer IT-Weiterbildung den Wiedereinstieg schaffen? Dieser Kursführer zeigt, wie der Weg zum geförderten Kurs abläuft: von der Beratung bei der Agentur für Arbeit oder beim Jobcenter über den Bildungsgutschein nach § 81 SGB III bis zur Anmeldung bei unseren Ansprechpartnern in München, Nürnberg und Stuttgart. Alle Kurse dieser Website sind für den Bildungsgutschein zugelassen. Ob Sie gefördert werden, entscheidet aber immer die Agentur für Arbeit bzw. das Jobcenter. Wichtig vorab: Unsere Kurse bereiten auf Herstellerzertifikate wie CompTIA, Microsoft oder AWS vor. Sie sind keine Umschulung mit IHK-Abschluss. Den Unterschied erklärt unser Ratgeber zur IT-Weiterbildung für Quereinsteiger. Die Trainings finden als Live-Online-Training mit Trainer statt, an den Standorten stehen zusätzlich Räume bereit. Mehr zum Ablauf der Förderung finden Sie im Ratgeber zum Bildungsgutschein in München und auf der Seite Förderung.",
+  "steps": [
+   {
+    "label": "1. Beratung bei Agentur für Arbeit oder Jobcenter",
+    "text": "Der erste Schritt ist ein Termin bei Ihrer Vermittlungsfachkraft. § 81 SGB III setzt für die Förderung eine Beratung durch die Agentur für Arbeit voraus. Seit dem 01.01.2025 fördert die Agentur für Arbeit Weiterbildungen auch für Kundinnen und Kunden des Jobcenters. Ihr erster Ansprechpartner bleibt die Stelle, bei der Sie gemeldet sind. Bringen Sie ein klares Ziel mit, etwa eine Rolle im IT-Support oder in der Cloud. Welcher Kurs zu Ihrem Profil passt, besprechen wir gern vorher mit Ihnen.",
+    "courses": []
+   },
+   {
+    "label": "2. Bildungsgutschein nach § 81 SGB III",
+    "text": "Hält die Agentur für Arbeit bzw. das Jobcenter die Weiterbildung für notwendig, erhalten Sie einen Bildungsgutschein. Er kann nach § 81 Abs. 4 SGB III zeitlich befristet sowie regional und auf bestimmte Bildungsziele beschränkt sein. Achten Sie deshalb auf Gültigkeit und Bildungsziel. Wir als Träger legen den Gutschein vor Kursbeginn der Agentur für Arbeit vor. Lösen Sie ihn also rechtzeitig vor Ablauf der Frist ein. Weitere Details erklärt der Ratgeber zum Bildungsgutschein in München.",
+    "courses": []
+   },
+   {
+    "label": "3. Kurs passend zur Zielrolle wählen",
+    "text": "Wählen Sie den Kurs nach der Rolle, die Sie anstreben, nicht nach dem bekanntesten Zertifikat. Die vier Einstiegswege unten helfen bei der Orientierung. Nur Kurse mit dem Zusatz mit Examen im Namen schließen die Prüfung ein. Bei Kursen, die auf eine Herstellerprüfung vorbereiten, buchen Sie die Prüfung sonst separat. Wo vorhanden, stehen die Prüfungsfakten oder der Hinweis auf die Herstellerangabe im Abschnitt Prüfung und Kosten der Kursseite. Inhalte und Termine stehen ebenfalls dort.",
+    "courses": []
+   },
+   {
+    "label": "4. Anmeldung über Ihren Ansprechpartner am Standort",
+    "text": "Mit dem Bildungsgutschein melden Sie sich bei unserem Ansprechpartner für Ihren Standort. München: Petra Kaufmann, 089 997 409 355. Nürnberg: Sandra Stich, 0911 51 77 80 71. Stuttgart: Luka Valjan, 0711 97 57 57 22. Gemeinsam klären Sie Kurs, Termin und die Unterlagen, die die Agentur für Arbeit bzw. das Jobcenter von uns als Träger benötigt. Die E-Mail-Adressen finden Sie oben auf dieser Seite.",
+    "courses": []
+   },
+   {
+    "label": "Einstiegsweg IT-Support",
+    "text": "Für Rollen im Service Desk, im Client-Support oder in der Systembetreuung sind Hardware, Betriebssysteme und Netzwerke die Basis. CompTIA A+ deckt die Grundlagen des Supports ab, Network+ vertieft Netzwerke. ITIL 4 Foundation mit Examen vermittelt, wie IT-Services in Unternehmen organisiert werden, und enthält die Prüfung. MD-102 ist ein späterer Schritt nach A+ bzw. Network+: Microsoft setzt dafür Erfahrung mit Entra ID und Intune sowie fundierte Praxis in der Geräteverwaltung voraus.",
+    "courses": [
+     "comptia-a-plus",
+     "comptia-network-plus",
+     "itil-4-foundation",
+     "md-102-endpoint-administrator-associate"
+    ]
+   },
+   {
+    "label": "Einstiegsweg Cloud",
+    "text": "Wer in die Cloud-Administration möchte, beginnt meist mit den Grundlagen und geht dann in die Administration. AZ-900 erklärt Konzepte und Dienste von Microsoft Azure, AWS Cloud Practitioner Essentials bietet den Einstieg in Amazon Web Services. AZ-104 Azure Administrator ist der nächste Schritt für den Betrieb von Azure-Umgebungen. Microsoft erwartet dafür Grundwissen zu Virtualisierung, Netzwerkkonfiguration und Active-Directory-Konzepten.",
+    "courses": [
+     "az-900-microsoft-azure-grundlagen",
+     "aws-cloud-practitioner-essentials",
+     "az-104-microsoft-azure-administrator"
+    ]
+   },
+   {
+    "label": "Einstiegsweg Security",
+    "text": "Für Rollen in der IT-Sicherheit ist Security+ ein verbreiteter Einstieg in grundlegende Sicherheitskonzepte. SC-900 gibt einen Überblick über Sicherheit, Compliance und Identität in Microsoft-Umgebungen. CySA+ und SC-200 sind spätere Schritte. CompTIA empfiehlt für CySA+ etwa vier Jahre Praxis in SOC, Incident Response oder Schwachstellenmanagement. SC-200 ordnet Microsoft als Intermediate ein. Ohne Netzwerk- und Systemwissen ist dieser Weg schwer, daher passt oft vorher Network+.",
+    "courses": [
+     "comptia-security-plus",
+     "sc-900-security-compliance-identity-fundamentals",
+     "comptia-cysa-plus",
+     "sc-200-security-operations-analyst-associate"
+    ]
+   },
+   {
+    "label": "Einstiegsweg Daten und Analyse",
+    "text": "Für Analysten- und Reporting-Rollen sind Datenverständnis und Werkzeuge wie Power BI gefragt. DP-900 erklärt Grundbegriffe zu Daten in Azure, CompTIA Data+ behandelt Datenanalyse herstellerneutral. PL-300 bereitet auf die Arbeit als Power BI Data Analyst vor. Introduction to Python ergänzt den Weg um Programmiergrundlagen für die Datenaufbereitung und setzt keine Python-Kenntnisse voraus. Gerade hier lohnt es sich, Vorwissen aus dem bisherigen Beruf einzubringen.",
+    "courses": [
+     "dp-900-microsoft-azure-daten-grundlagen",
+     "comptia-data-plus",
+     "pl-300-power-bi-data-analyst",
+     "introduction-to-python"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bekomme ich als Bürgergeld-Empfänger einen Bildungsgutschein für IT?",
+    "a": "Das ist möglich. Seit dem 01.01.2025 fördert die Agentur für Arbeit Weiterbildungen auch für Kundinnen und Kunden des Jobcenters. Ihr erster Ansprechpartner bleibt die Stelle, bei der Sie gemeldet sind. Bringen Sie ein konkretes Kursziel in das Gespräch mit, etwa einen der Einstiegswege auf dieser Seite. Ob Sie gefördert werden, entscheidet die Agentur für Arbeit bzw. das Jobcenter."
+   },
+   {
+    "q": "Findet der geförderte Kurs online oder vor Ort statt?",
+    "a": "Unsere Kurse laufen als Live-Online-Training mit Trainer. Sie nehmen also in Echtzeit teil und können Fragen direkt stellen. Zusätzlich stehen Räume an unseren Standorten bereit: in München am Stahlgruberring 11-11a, in Nürnberg und in Stuttgart im Partner-Center. Welche Form für Sie passt, klären Sie bei der Anmeldung mit Ihrem Ansprechpartner am Standort."
+   },
+   {
+    "q": "Welcher Einstiegsweg passt, wenn ich noch keine IT-Erfahrung habe?",
+    "a": "Beginnen Sie mit einem Grundlagenkurs aus dem Weg, der zu Ihrer Zielrolle passt, etwa CompTIA A+, AZ-900, Security+ oder DP-900. Kurse wie MD-102, CySA+, SC-200 oder AZ-104 setzen laut Kursseite Vorkenntnisse oder Praxis voraus und sind spätere Schritte. Was ein Herstellerzertifikat von einer Umschulung unterscheidet, erklärt der Ratgeber zur IT-Weiterbildung für Quereinsteiger."
+   },
+   {
+    "q": "Wie melde ich mich mit Bildungsgutschein an?",
+    "a": "Wenden Sie sich mit Ihrem Bildungsgutschein an den Ansprechpartner Ihres Standorts: in München Petra Kaufmann, in Nürnberg Sandra Stich, in Stuttgart Luka Valjan. Die Kontaktdaten stehen auf dieser Seite. Gemeinsam klären Sie Kurs und Termin, und wir stellen die Unterlagen bereit, die die Agentur für Arbeit bzw. das Jobcenter vom Träger braucht."
+   }
+  ],
+  "sources": [
+   {
+    "label": "§ 81 SGB III Grundsatz der Weiterbildungsförderung (gesetze-im-internet.de)",
+    "url": "https://www.gesetze-im-internet.de/sgb_3/__81.html"
+   },
+   {
+    "label": "Bundesagentur für Arbeit: Bildungsgutschein",
+    "url": "https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein"
+   },
+   {
+    "label": "Bundesagentur für Arbeit: Förderung der beruflichen Weiterbildung",
+    "url": "https://www.arbeitsagentur.de/karriere-und-weiterbildung/foerderung-berufliche-weiterbildung"
+   }
+  ]
+ },
+ "arbeitnehmer": {
+  "file": "trainings/arbeitnehmer.html",
+  "anchor": "<div class=\"choice-card-grid\">",
+  "heading": "IT-Weiterbildung berufsbegleitend: Kursführer für Arbeitnehmer",
+  "intro": "Sie sind beschäftigt und möchten sich in der IT weiterbilden oder eine IT-Zertifizierung erwerben? Dieser Kursführer zeigt, wie Sie eine Weiterbildung neben dem Job planen, wie Sie das Gespräch mit Ihrem Arbeitgeber vorbereiten und wie eine Förderung über den Arbeitgeber nach § 82 SGB III funktioniert. Danach folgen vier Wege nach Berufsziel: Administration, Security, Daten sowie IT-Service und Projektarbeit. Die Trainings von New Horizons laufen als Live-Online-Training mit Trainer. Bei vielen Kursen ist laut Kursseite auch Connected Classroom möglich, also die Teilnahme im Schulungsraum. Schulungsräume gibt es in München am Stahlgruberring 11-11a, in Nürnberg und im Partner-Center in Stuttgart. Dauer, Termine und Prüfungsangaben stehen auf der jeweiligen Kursseite und werden vor der Buchung bestätigt. Wie sich Live-Online-Training und Firmenseminar unterscheiden, erklärt der Ratgeber Online-Live-Training oder Firmenseminar. Die Förderwege im Überblick finden Sie auf der Seite Förderung, die Details für Unternehmen im Ratgeber zur QCG-Förderung.",
+  "steps": [
+   {
+    "label": "Weiterbildung neben dem Job planen",
+    "text": "Laut Kursseiten dauert AZ-104 vier Tage, PL-300 drei Tage und ITIL 4 Foundation mit Examen zwei Tage. Die Online-Termine von AZ-104 und PL-300 laufen von 9 bis 17 Uhr. Bei einigen Kursen steht die Dauer auf Anfrage. Planen Sie die Kurstage als Arbeitszeit oder Urlaub ein und reservieren Sie danach Zeit für die Prüfungsvorbereitung. Im Live-Online-Training lernen Sie in Echtzeit mit Trainer und stellen Fragen direkt.",
+    "courses": []
+   },
+   {
+    "label": "Mit dem Arbeitgeber sprechen",
+    "text": "Gehen Sie mit einem konkreten Vorschlag ins Gespräch: Welche Aufgaben übernehmen Sie nach dem Kurs, welche Zertifizierung gehört dazu und an welchen Tagen fehlen Sie? Klären Sie, ob die Kurstage als Arbeitszeit zählen und wer Kurs- und Prüfungskosten trägt. Brauchen mehrere Kollegen dasselbe Thema, kann ein Firmenseminar passen. Ansprechpartner für Firmen und QCG ist Max Dilewski, Telefon 089 997 409 352, max.dilewski@nhacademy.de.",
+    "courses": []
+   },
+   {
+    "label": "Förderung über den Arbeitgeber nach § 82 SGB III",
+    "text": "Nach § 82 SGB III kann die Agentur für Arbeit die Weiterbildung beschäftigter Arbeitnehmer fördern (Qualifizierungschancengesetz, kurz QCG). Laut Bundesagentur für Arbeit muss die Weiterbildung mehr als 120 Stunden umfassen, Kurs und Träger müssen zugelassen sein. Ein einzelner Kurs von wenigen Tagen liegt darunter. Den Antrag stellt in der Regel der Arbeitgeber beim Arbeitgeber-Service der Agentur für Arbeit. Die Bundesagentur rät, ihn möglichst frühzeitig vor Beginn zu stellen. Die Agentur entscheidet im Einzelfall. Eine erste Einschätzung gibt der QCG-Fördercheck.",
+    "courses": []
+   },
+   {
+    "label": "Weg 1: Administration",
+    "text": "Für die Administration von Microsoft-Umgebungen ist AZ-900 (2 Tage) der Einstieg in Azure. AZ-104 (4 Tage) behandelt den Betrieb mit Entra ID, Speicher, virtuellen Maschinen, Netzwerken, Überwachung und Sicherung; das Examen ist nicht im Kurs enthalten. MD-102 richtet sich an Administratoren von Windows-Endgeräten mit Intune. CompTIA Network+ vermittelt Netzwerkkonzepte, Betrieb, Sicherheit und Fehlersuche.",
+    "courses": [
+     "az-900-microsoft-azure-grundlagen",
+     "az-104-microsoft-azure-administrator",
+     "md-102-endpoint-administrator-associate",
+     "comptia-network-plus"
+    ]
+   },
+   {
+    "label": "Weg 2: Security",
+    "text": "SC-900 legt die Grundlagen zu Microsoft Security, Compliance, Identität und Zero Trust. CompTIA Security+ ist ein Security-Training über fünf Tage in englischer Sprache. Wer Sicherheitsvorfälle erkennen und bearbeiten will, geht weiter zu SC-200 mit Microsoft Sentinel, Defender XDR, Incident Response und Threat Hunting. Dieser Weg passt zu Administratoren, die mehr Verantwortung für Sicherheit übernehmen sollen.",
+    "courses": [
+     "sc-900-security-compliance-identity-fundamentals",
+     "comptia-security-plus",
+     "sc-200-security-operations-analyst-associate"
+    ]
+   },
+   {
+    "label": "Weg 3: Daten",
+    "text": "DP-900 (1 Tag) erklärt die Grundlagen zu Daten und Datendiensten in Azure. PL-300 (3 Tage) führt durch Datenaufbereitung, Datenmodelle, Berechnungen und die Gestaltung von Power-BI-Berichten. Introduction to Python (2 Tage) ergänzt die Analyse um Programmierung. Dieser Weg eignet sich für Beschäftigte in Fachabteilungen, Controlling oder Analyse, die Berichte und Auswertungen selbst erstellen wollen.",
+    "courses": [
+     "dp-900-microsoft-azure-daten-grundlagen",
+     "pl-300-power-bi-data-analyst",
+     "introduction-to-python"
+    ]
+   },
+   {
+    "label": "Weg 4: IT-Service und Projekt",
+    "text": "ITIL 4 Foundation mit Examen (2 Tage) vermittelt die Grundlagen des IT-Service-Managements und das Service Value System; das Examen ist enthalten. PRINCE2 7 Foundation mit Examen (3 Tage) behandelt Prinzipien, Prozesse und Rollen der Projektmethode, ebenfalls mit Examen. EXIN Agile Scrum Foundation erklärt Rollen, Events und Artefakte von Scrum. Der Weg passt zu Service Desk, Service Management und Projektarbeit.",
+    "courses": [
+     "itil-4-foundation",
+     "prince2-7-foundation",
+     "exin-agile-scrum-foundation"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kann ich eine IT-Weiterbildung berufsbegleitend machen?",
+    "a": "Ja, wenn Sie die Kurstage mit Ihrem Arbeitgeber abstimmen. Bei AZ-104, PL-300 und CompTIA Security+ laufen die Online-Termine laut Kursseite von 9 bis 17 Uhr, bei AZ-104 zum Beispiel an vier Tagen. Bei den Kursen mit angegebener Dauer reicht sie von einem Tag bei DP-900 bis zu fünf Tagen bei CompTIA Security+. Bei einigen Kursen steht die Dauer auf Anfrage. Planen Sie zusätzlich Zeit für die Prüfungsvorbereitung ein."
+   },
+   {
+    "q": "Welche IT-Zertifizierung passt zu meinem Beruf?",
+    "a": "Das hängt von Ihrer Zielrolle ab. Für Administration passen AZ-104, MD-102 oder CompTIA Network+, für Security SC-900, CompTIA Security+ und SC-200, für Datenarbeit PL-300 und Python, für IT-Service und Projekte ITIL 4 und PRINCE2. Ohne Vorkenntnisse beginnen Sie mit einem Grundlagenkurs wie AZ-900, SC-900 oder DP-900. In der Beratung prüfen wir Vorwissen, Ziel und Kursreihenfolge."
+   },
+   {
+    "q": "Bezahlt mein Arbeitgeber die Weiterbildung?",
+    "a": "Das regeln Sie mit Ihrem Arbeitgeber. Unterstützt er die Weiterbildung, kann die Agentur für Arbeit nach § 82 SGB III Lehrgangskosten übernehmen und dem Arbeitgeber einen Zuschuss zum Arbeitsentgelt zahlen. Voraussetzungen sind unter anderem mehr als 120 Stunden Weiterbildung sowie zugelassene Kurse und Träger. Den Antrag stellt der Arbeitgeber möglichst frühzeitig vor Kursbeginn, die Agentur entscheidet. Details stehen im Ratgeber zur QCG-Förderung für Unternehmen."
+   },
+   {
+    "q": "Ist die Prüfung im Kurspreis enthalten?",
+    "a": "Nur bei Kursen, die im Namen den Zusatz mit Examen tragen, etwa ITIL 4 Foundation mit Examen oder PRINCE2 7 Foundation mit Examen. Bei anderen Kursen buchen Sie die Prüfung separat beim Hersteller oder Prüfungsanbieter. Bei AZ-104 steht auf der Kursseite ausdrücklich, dass das Examen nicht enthalten ist. Prüfungsdauer und Bestehensgrenze finden Sie auf der jeweiligen Kursseite."
+   },
+   {
+    "q": "Kann ich als Arbeitnehmer einen Bildungsgutschein nutzen?",
+    "a": "Alle Kurse dieser Website sind für den Bildungsgutschein zugelassen. Ob Sie einen erhalten, entscheidet die Agentur für Arbeit bzw. das Jobcenter. Für Beschäftigte sieht § 82 SGB III die Förderung über den Arbeitgeber vor. Wenn Ihnen der Verlust des Arbeitsplatzes droht, sprechen Sie frühzeitig mit der Agentur für Arbeit. Mehr dazu im Ratgeber Bildungsgutschein für IT-Weiterbildung in München."
+   }
+  ],
+  "sources": [
+   {
+    "label": "§ 82 SGB III, Förderung beschäftigter Arbeitnehmerinnen und Arbeitnehmer (gesetze-im-internet.de)",
+    "url": "https://www.gesetze-im-internet.de/sgb_3/__82.html"
+   },
+   {
+    "label": "Bundesagentur für Arbeit: Individuelle Förderung von Weiterbildung für Beschäftigte",
+    "url": "https://www.arbeitsagentur.de/unternehmen/finanziell/foerderung-von-weiterbildung/individuelle-foerderung"
+   },
+   {
+    "label": "Bundesagentur für Arbeit: Bildungsgutschein",
+    "url": "https://www.arbeitsagentur.de/karriere-und-weiterbildung/bildungsgutschein"
+   }
+  ]
+ },
+ "unternehmen": {
+  "file": "unternehmen.html",
+  "anchor": "<h2 data-guide-links>",
+  "heading": "IT-Schulung für Firmen: Firmenseminar und Teamtraining planen",
+  "intro": "IT-Schulungen für Unternehmen bringen am meisten, wenn sie an konkreten Aufgaben im Team ansetzen. Dieser Kursführer zeigt Personalabteilungen und Teamleitungen, wie ein Firmenseminar oder Teamtraining bei New Horizons München geplant wird: vom Bedarf über Rollen und Termine bis zur Frage, ob Live-Online-Training mit Trainer oder ein Schulungsraum in München, Nürnberg oder Stuttgart passt. Zwei häufige Anlässe kommen dazu, die Förderung von Beschäftigten nach § 82 SGB III über das Qualifizierungschancengesetz (QCG) und die Pflicht zur KI-Kompetenz nach Art. 4 der KI-Verordnung. Danach finden Sie vier Lernwege nach Team mit passenden Kursen für IT-Betrieb und Azure, Security, Daten und Power BI sowie KI. Ihr Ansprechpartner für Firmenseminare und QCG ist Max Dilewski, telefonisch unter 089 997 409 352 oder per Mail an max.dilewski@nhacademy.de. Ob ein offener Online-Kurs oder ein eigenes Firmenseminar besser passt, vergleicht der Ratgeber zu Online-Live-Training oder Firmenseminar.",
+  "steps": [
+   {
+    "label": "Bedarf und Rollen klären",
+    "text": "Beginnen Sie mit den Aufgaben, nicht mit Kursnamen. Halten Sie fest, welche Systeme Ihr Team betreibt oder einführen will, wer welche Rolle übernimmt und welche Kenntnisse bereits vorhanden sind. Eine Azure-Administratorin braucht andere Inhalte als ein Fachbereich, der Berichte in Power BI erstellt. Aus dieser Übersicht ergibt sich, ob ein gemeinsamer Kurs für alle reicht oder ob einzelne Personen einen eigenen Lernweg erhalten.",
+    "courses": []
+   },
+   {
+    "label": "Format, Ort und Termine festlegen",
+    "text": "Je nach Kurs ist Live-Online-Training mit Trainer oder Unterricht in einem Schulungsraum möglich: in München am Stahlgruberring 11-11a, in Nürnberg oder im Partner-Center in Stuttgart. Welche Durchführung ein Kurs hat, steht auf der jeweiligen Kursseite und wird mit dem Vertrieb abgestimmt. Live-Online passt gut, wenn Ihre Mitarbeitenden an mehreren Standorten arbeiten. Termine, Teilnehmerzahl und die Frage, ob ein offener Kurs oder ein eigenes Firmenseminar sinnvoller ist, klären Sie ebenfalls direkt mit dem Vertrieb.",
+    "courses": []
+   },
+   {
+    "label": "Förderung nach § 82 SGB III prüfen",
+    "text": "Nach § 82 SGB III kann die Agentur für Arbeit die Weiterbildung von Beschäftigten fördern. Voraussetzung ist unter anderem, dass die Maßnahme mehr als 120 Stunden dauert. Die einzelnen Kurse auf dieser Seite erreichen diesen Umfang allein nicht, QCG kommt daher nur für eine längere Weiterbildung in Frage. Ob Ihr Vorhaben passt, klären Sie mit dem QCG-Fördercheck und dem Ratgeber zur QCG-Förderung für Unternehmen. Über die Förderung entscheidet die Agentur für Arbeit.",
+    "courses": []
+   },
+   {
+    "label": "KI-Kompetenz nach Art. 4 als Anlass",
+    "text": "Unternehmen, die KI-Systeme anbieten oder beruflich nutzen, müssen nach Art. 4 der KI-Verordnung Maßnahmen ergreifen, um die KI-Kompetenz ihrer Beschäftigten zu fördern. Das betrifft auch Teams, die im Alltag mit Chatbots oder KI-Assistenten arbeiten. Ein bestimmtes Format oder Zertifikat schreibt das Gesetz nicht vor. Fristen und Pflichten im Detail erklärt der Ratgeber zur KI-Schulungspflicht im Unternehmen.",
+    "courses": [
+     "ai-foundation"
+    ]
+   },
+   {
+    "label": "Weg 1: IT-Betrieb und Azure",
+    "text": "Für Teams, die Cloud-Dienste und Arbeitsplätze betreuen, bietet sich AZ-900 Microsoft Azure Grundlagen als Einstieg an. Darauf baut AZ-104 Microsoft Azure Administrator für die laufende Verwaltung von Azure auf. Wer Geräte und Client-Anwendungen in Microsoft 365 mit Microsoft Intune verwaltet, findet in MD-102 Endpoint Administrator Associate den passenden Kurs. Die sinnvolle Reihenfolge hängt vom Vorwissen der Teilnehmenden ab.",
+    "courses": [
+     "az-900-microsoft-azure-grundlagen",
+     "az-104-microsoft-azure-administrator",
+     "md-102-endpoint-administrator-associate"
+    ]
+   },
+   {
+    "label": "Weg 2: Security",
+    "text": "Einen gemeinsamen Grundstock zu Sicherheit, Compliance und Identität in Microsoft-Umgebungen legt SC-900. CompTIA Security+ vermittelt herstellerneutrale Grundlagen der IT-Sicherheit. Mitarbeitende, die Sicherheitsvorfälle erkennen, untersuchen und bearbeiten sollen, setzen mit SC-200 Security Operations Analyst Associate fort. So erhalten Fachbereiche und das Security-Team jeweils Inhalte auf dem Niveau, das ihre Aufgaben verlangen.",
+    "courses": [
+     "sc-900-security-compliance-identity-fundamentals",
+     "comptia-security-plus",
+     "sc-200-security-operations-analyst-associate"
+    ]
+   },
+   {
+    "label": "Weg 3: Daten und Power BI",
+    "text": "Teams aus Controlling, Vertrieb oder Fachabteilungen, die Berichte erstellen, können mit DP-900 Microsoft Azure Daten Grundlagen beginnen, um Datenbegriffe und Datendienste einzuordnen. PL-300 Microsoft Power BI Data Analyst richtet sich an Personen, die Daten mit Power BI analysieren und Berichte erstellen. Wer wiederkehrende Auswertungen automatisieren möchte, ergänzt den Weg mit Introduction to Python.",
+    "courses": [
+     "dp-900-microsoft-azure-daten-grundlagen",
+     "pl-300-power-bi-data-analyst",
+     "introduction-to-python"
+    ]
+   },
+   {
+    "label": "Weg 4: KI im Team",
+    "text": "Für einen breiten Einstieg ohne KI-Vorkenntnisse eignet sich AI+ Foundation. AI-900 Microsoft Azure AI Fundamentals hilft Teams, KI-Dienste in Azure einzuordnen und Einsatzfälle zu bewerten. Entwicklungsteams, die beim Programmieren mit einem KI-Assistenten arbeiten, finden mit GitHub Copilot Fundamentals einen kompakten Kurs. Welche Förderwege für KI-Kurse in Frage kommen, beschreibt der Ratgeber zur KI-Weiterbildung mit Förderung.",
+    "courses": [
+     "ai-foundation",
+     "ai-900-microsoft-azure-ai-fundamentals",
+     "github-copilot-fundamentals"
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Was kostet eine IT-Schulung für Firmen?",
+    "a": "Die Kosten hängen vom Kurs, von der Zahl der Teilnehmenden, vom Format und vom Ort ab. Deshalb nennen wir auf dieser Seite keinen pauschalen Preis. Ein Angebot für Ihr Firmenseminar oder Teamtraining erhalten Sie von Max Dilewski unter 089 997 409 352 oder max.dilewski@nhacademy.de. Eine Förderung nach § 82 SGB III kommt nur für eine Weiterbildung mit mehr als 120 Stunden in Frage, die einzelnen Kurse dieser Seite erreichen das allein nicht. Darüber entscheidet die Agentur für Arbeit."
+   },
+   {
+    "q": "Wo findet ein Firmenseminar statt?",
+    "a": "Je nach Kurs ist Live-Online-Training mit Trainer oder ein Schulungsraum möglich. Räume stehen in München am Stahlgruberring 11-11a, in Nürnberg und im Partner-Center in Stuttgart zur Verfügung. Live-Online eignet sich, wenn Ihr Team an mehreren Standorten arbeitet oder Anfahrtswege vermeiden möchte. Welche Durchführung für einen bestimmten Kurs möglich ist, steht auf der jeweiligen Kursseite und wird mit dem Vertrieb abgestimmt."
+   },
+   {
+    "q": "Wie hoch ist die QCG-Förderung für Lehrgangskosten?",
+    "a": "Nach § 82 SGB III richtet sich die Höhe nach der Betriebsgröße. Bei weniger als 50 Beschäftigten sollen die Lehrgangskosten vollständig übernommen werden, bei 50 bis unter 500 Beschäftigten zu 50 Prozent und ab 500 Beschäftigten zu 25 Prozent. In Betrieben mit weniger als 500 Beschäftigten sollen die Kosten für Beschäftigte ab 45 Jahren und für schwerbehinderte Beschäftigte vollständig übernommen werden. Die Weiterbildung muss mehr als 120 Stunden umfassen. Über den Antrag entscheidet die Agentur für Arbeit, eine erste Einordnung gibt der QCG-Fördercheck."
+   },
+   {
+    "q": "Brauchen Beschäftigte für die KI-Kompetenz ein Zertifikat?",
+    "a": "Nein. Art. 4 der KI-Verordnung verlangt Maßnahmen zur Förderung der KI-Kompetenz, schreibt aber weder ein Zertifikat noch ein festes Format vor. Neben Schulungen kommen auch interne Leitlinien oder Unterweisungen in Frage. Es hilft, intern festzuhalten, wer welche Schulung erhalten hat. Ein Grundlagenkurs wie AI+ Foundation ist ein möglicher Baustein. Ausführlich erklärt das der Ratgeber zur KI-Schulungspflicht im Unternehmen."
+   },
+   {
+    "q": "Sind die Kurse für eine Förderung zugelassen?",
+    "a": "Alle Kurse auf dieser Website sind für den Bildungsgutschein zugelassen. Ob eine Förderung im Einzelfall bewilligt wird, entscheidet die Agentur für Arbeit bzw. das Jobcenter. Für Beschäftigte in Ihrem Unternehmen läuft die Förderung über § 82 SGB III und setzt unter anderem mehr als 120 Stunden Weiterbildung voraus. Einen Überblick über alle Förderwege gibt die Seite Förderung, Details zum Bildungsgutschein der Ratgeber Bildungsgutschein für IT-Weiterbildung in München."
+   }
+  ],
+  "sources": [
+   {
+    "label": "§ 82 SGB III, Förderung beschäftigter Arbeitnehmerinnen und Arbeitnehmer (gesetze-im-internet.de)",
+    "url": "https://www.gesetze-im-internet.de/sgb_3/__82.html"
+   },
+   {
+    "label": "Bundesagentur für Arbeit: Individuelle Förderung von Beschäftigten",
+    "url": "https://www.arbeitsagentur.de/unternehmen/finanziell/foerderung-von-weiterbildung/individuelle-foerderung"
+   },
+   {
+    "label": "Verordnung (EU) 2024/1689 (KI-Verordnung), Art. 4 KI-Kompetenz",
+    "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202401689"
+   },
+   {
+    "label": "Verordnung (EU) 2026/1744 zur Änderung der KI-Verordnung",
+    "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=OJ:L_202601744"
+   },
+   {
+    "label": "EU-Kommission: AI Literacy, Questions and Answers",
+    "url": "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+   }
+  ]
  }
 }

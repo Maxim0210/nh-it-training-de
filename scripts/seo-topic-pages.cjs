@@ -1,5 +1,7 @@
-// Course-choice guides for the topic pages, written from verified repo data (2026-11-18).
-// Called by seo-course-enhance.cjs so the block survives the weekly render.
+// Course-choice guides for the topic, brand and audience pages, written from verified repo data
+// (first 2026-11-18). Called by seo-course-enhance.cjs so the block survives the weekly render.
+// An entry in topic-guides.json lives at trainings/<key>.html unless it names its own "file";
+// "anchor" inserts the block before that text instead of at the start of the choice content.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -7,6 +9,8 @@ const SITE = 'https://nh-it-training.de/';
 const DATA = path.join(__dirname, 'topic-guides.json');
 const GUIDES = fs.existsSync(DATA) ? require(DATA) : {};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const fileOf = (key) => GUIDES[key].file || `trainings/${key}.html`;
+const BY_FILE = Object.fromEntries(Object.keys(GUIDES).map((k) => [fileOf(k), GUIDES[k]]));
 
 function courseTitle(slug) {
   const file = path.join(__dirname, '..', 'kurse', `${slug}.html`);
@@ -14,8 +18,9 @@ function courseTitle(slug) {
   return h1 ? h1[1].trim() : slug;
 }
 
-function guideBlock(g) {
-  const steps = g.steps.map((s) => `<article><span>${esc(s.label)}</span><p>${esc(s.text)}</p>${s.courses.length ? `<p>${s.courses.map((c) => `<a href="../kurse/${c}.html">${esc(courseTitle(c))}</a>`).join(', ')}</p>` : ''}</article>`).join('');
+function guideBlock(g, file) {
+  const up = file.includes('/') ? '../' : '';
+  const steps = g.steps.map((s) => `<article><span>${esc(s.label)}</span><p>${esc(s.text)}</p>${s.courses.length ? `<p>${s.courses.map((c) => `<a href="${up}kurse/${c}.html">${esc(courseTitle(c))}</a>`).join(', ')}</p>` : ''}</article>`).join('');
   const faq = g.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('');
   const sources = (g.sources || []).length
     ? `\n  <p>Quellen: ${g.sources.map((s) => `<a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a>`).join(', ')}.</p>`
@@ -38,25 +43,27 @@ function faqSchema(g, file) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    '@id': `${SITE}trainings/${file}#faq`,
+    '@id': `${SITE}${encodeURI(file)}#faq`,
     mainEntity: g.faq.map((f) => ({'@type': 'Question', name: f.q, acceptedAnswer: {'@type': 'Answer', text: f.a}})),
   };
   return `<script type="application/ld+json" id="topic-faq-schema">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
+// `file` is the repo path, for example trainings/thema-ki.html or unternehmen.html.
 function enhanceTopic(html, file) {
-  const g = GUIDES[file.replace(/\.html$/, '')];
+  const g = BY_FILE[file];
   if (!g) return html;
   // Replace earlier output in place so reruns leave the file unchanged.
   let out = html;
   const block = /<!-- topic-guide-start -->[\s\S]*?<!-- topic-guide-end -->/;
   const official = out.match(/<section class="detail-block" data-official-topics>[\s\S]*?<\/section>/);
-  if (block.test(out)) out = out.replace(block, () => guideBlock(g));
-  else if (official) out = out.replace(official[0], () => `${official[0]}\n${guideBlock(g)}`);
-  else out = out.replace('<div class="choice-content">', () => `<div class="choice-content">\n${guideBlock(g)}`);
+  if (block.test(out)) out = out.replace(block, () => guideBlock(g, file));
+  else if (g.anchor && out.includes(g.anchor)) out = out.replace(g.anchor, () => `${guideBlock(g, file)}\n${g.anchor}`);
+  else if (official) out = out.replace(official[0], () => `${official[0]}\n${guideBlock(g, file)}`);
+  else out = out.replace('<div class="choice-content">', () => `<div class="choice-content">\n${guideBlock(g, file)}`);
   const schema = /<script type="application\/ld\+json" id="topic-faq-schema">[\s\S]*?<\/script>/;
   if (schema.test(out)) return out.replace(schema, () => faqSchema(g, file));
   return out.replace('</head>', () => `  ${faqSchema(g, file)}\n  </head>`);
 }
 
-module.exports = {TOPIC_FILES: Object.keys(GUIDES).map((k) => `trainings/${k}.html`), enhanceTopic};
+module.exports = {TOPIC_FILES: Object.keys(GUIDES).map(fileOf), enhanceTopic};
