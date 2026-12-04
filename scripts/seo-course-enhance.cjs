@@ -5,6 +5,7 @@ const path = require('node:path');
 const {CITY_FILES, enhanceCity} = require('./seo-city-pages.cjs');
 const {TOPIC_FILES, enhanceTopic} = require('./seo-topic-pages.cjs');
 const {applyExamFacts} = require('./seo-exam-facts.cjs');
+const OUTCOMES = require('./course-outcomes.json').courses;
 const COPY_TABLE = require('./course-copy-table.json');
 // Non-Microsoft exam status, checked against the vendors on 2026-11-10.
 const VENDOR_STATUS = require('./vendor-status.json');
@@ -432,6 +433,7 @@ function trimMeta(html) {
 function updateSchema(html, page, file) {
   return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (all, open, json, close) => {
     const data = JSON.parse(json);
+    if (INDEXABLE.has(file.replace(/\.html$/, ''))) syncFaqSchema(data, html);
     const course = (data['@graph'] || [data]).find((node) => node['@type'] === 'Course');
     if (!course) { console.warn(`No Course schema: ${file}`); return all; }
     const languages = LANG[page.language] || (typeof course.inLanguage === 'string' ? [course.inLanguage] : course.inLanguage);
@@ -514,6 +516,8 @@ function enhanceCourse(html, file) {
   out = approvedCourse(out);
   out = applyContent(out, file);
   out = applyExamFacts(out, file);
+  out = applyOutcomes(out, file);
+  if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = applyCourseFaq(out, file);
   const robots = INDEXABLE.has(file.replace(/\.html$/, '')) ? ROBOTS_INDEX : ROBOTS_NOINDEX;
   out = out.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = schulungTitle(out, file);
@@ -573,6 +577,64 @@ function enhanceCatalog(html) {
     `<meta name="twitter:card" content="summary_large_image">`,
   ].join('\n    ');
   return html.replace('</head>', `    ${tags}\n  </head>`);
+}
+
+// Course-specific FAQ answers replace generic template answers on indexable pages, in the visible
+// FAQ and in its FAQPage data (2026-12-04). Facts come from the page summary and course-content.json.
+const FAQ_RULES = [
+  [/^Ist .+ online verfügbar\?$/, (f) => {
+    // "Ja" only when the page itself shows an online format or online dates (review 2026-12-04).
+    const parts = [];
+    if (/WalkIn/.test(f.format)) parts.push('Der Kurs ist als WalkIn geplant: Sie lernen flexibel im eigenen Tempo, mit persönlicher Unterstützung. Ob eine Online-Teilnahme möglich ist, klären wir in der Beratung.');
+    else if (f.online) parts.push(`Ja, der Kurs findet als Live-Training mit Trainer statt. Durchführung: ${f.format}.`);
+    else parts.push(`Der Kurs ist als ${f.format} mit Trainer geplant. Ob eine Online-Teilnahme möglich ist, klären wir in der Beratung.`);
+    if (f.duration && !/Anfrage/.test(f.duration)) parts.push(`Er dauert ${f.duration}.`);
+    if (f.language) parts.push(`Kurssprache: ${f.language}.`);
+    parts.push(f.hasDates ? 'Die nächsten Termine stehen oben unter „Starttermine und Preise“.' : 'Termine und Preise nennen wir auf Anfrage.');
+    return parts.join(' ');
+  }],
+  [/^Für wen eignet sich .+\?$/, (f) => f.audience],
+  [/^Wie bekomme ich Termin und Beratung für .+\?$/, () => 'Rufen Sie Max Dilewski an (089 997 409 352) oder schreiben Sie an max.dilewski@nhacademy.de. Mit Bildungsgutschein wenden Sie sich an die Ansprechpartner für Arbeitsuchende in München, Nürnberg oder Stuttgart.'],
+];
+function applyCourseFaq(html, file) {
+  const content = COURSE_CONTENT[file.replace(/\.html$/, '')];
+  if (!content) return html;
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] || '';
+  const fact = (label) => (main.match(new RegExp(`${label}: ([^<"]+)<`)) || [])[1]?.trim() || '';
+  const format = fact('Durchführung') || 'Online Live';
+  const f = {
+    format, duration: fact('Dauer'), language: fact('Sprache'), audience: content.audience,
+    // Date entries read "Online-Teilnahme · 09:00 ..." or "..., online"; the FAQ text itself must not count.
+    online: /Online Live/.test(format) || /Online-Teilnahme ·|, online</.test(main),
+    hasDates: /<h2[^>]*>Starttermine und Preise<\/h2>/.test(main),
+  };
+  // Only the visible FAQ inside <main>; updateSchema copies the answers into the FAQPage data.
+  return html.replace(/<main[\s\S]*<\/main>/, (main) => main.replace(/(<summary>)([^<]+)(<\/summary>\s*<p>)([^<]*)(<\/p>)/g, (m, a, q, b, old, c) => {
+    const rule = FAQ_RULES.find(([question]) => question.test(q.trim()));
+    const text = rule && rule[1](f);
+    return text ? `${a}${q}${b}${esc(text).replace(/&quot;/g, '"')}${c}` : m;
+  }));
+}
+
+// Keeps FAQPage answers equal to the visible FAQ text of the page.
+function syncFaqSchema(data, html) {
+  const visible = new Map([...(html.match(/<main[\s\S]*<\/main>/)?.[0] || '').matchAll(/<summary>([^<]+)<\/summary>\s*<p>([^<]*)<\/p>/g)]
+    .map(([, q, a]) => [text(q), text(a).replace(/&lt;/g, '<').replace(/&quot;/g, '"').replace(/&amp;/g, '&')]));
+  for (const node of data['@graph'] || [data]) {
+    if (node['@type'] !== 'FAQPage') continue;
+    for (const q of node.mainEntity || []) {
+      if (!FAQ_RULES.some(([question]) => question.test(q.name)) || !visible.has(q.name) || !q.acceptedAnswer) continue;
+      q.acceptedAnswer.text = visible.get(q.name);
+    }
+  }
+}
+
+// Course-specific outcomes replace the generic category bullets (2026-12-04).
+function applyOutcomes(html, file) {
+  const list = OUTCOMES[file.replace(/\.html$/, '')];
+  if (!list) return html;
+  const items = list.map((o) => `<li>${esc(o)}</li>`).join('');
+  return html.replace(/(<h2>Was Sie nach dem Kurs besser können<\/h2>\s*<ul class="feature-list tight">\s*)[\s\S]*?(\s*<\/ul>)/, (m, a, b) => `${a}${items}${b}`);
 }
 
 const changed = [];

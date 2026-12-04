@@ -171,4 +171,5 @@
   .entry-options .entry-arrow { right: 5px; top: 28px; }
   .home-course-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 480px) { .home-course-links { grid-template-columns: 1fr; gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .entry-options > a { transition: none; } }

@@ -1,0 +1,348 @@
+{
+ "note": "Course-specific learning outcomes, written from scripts/course-content.json and checked against it on 2026-12-04.",
+ "courses": {
+  "ai-103-develop-ai-apps-and-agents-on-azure": [
+   "Modelle im Foundry-Modellkatalog anhand von Benchmarks vergleichen, bereitstellen und bewerten",
+   "Chat-Anwendungen mit Foundry-Projekten, der Responses API und eingebundenen Tools erstellen",
+   "Agenten mit Foundry Agent Service bauen und eigene sowie MCP-Tools anbinden",
+   "Agenten über Foundry IQ und RAG mit Unternehmenswissen verbinden",
+   "Daten aus Formularen und Dokumenten mit Azure Document Intelligence extrahieren"
+  ],
+  "ai-900-microsoft-azure-ai-fundamentals": [
+   "Szenarien für Regression, Klassifizierung und Clustering voneinander unterscheiden",
+   "Features, Labels sowie Trainings- und Validierungsdaten beim maschinellen Lernen benennen",
+   "Bildklassifizierung, Objekterkennung und OCR den Funktionen von Azure AI Vision zuordnen",
+   "Schlüsselbegriffe, Entitäten und Stimmungen aus Texten mit Azure AI Language ermitteln",
+   "Grundsätze verantwortungsvoller KI wie Fairness, Transparenz und Datenschutz erläutern"
+  ],
+  "ai-foundation": [
+   "Grundbegriffe der künstlichen Intelligenz und des maschinellen Lernens erläutern",
+   "Prompts für GPT-Modelle so aufbauen, dass die Ergebnisse besser werden",
+   "Ansätze für eine KI-Strategie im Unternehmen entwickeln und wichtige KI-Werkzeuge für den Geschäftseinsatz benennen",
+   "Ethische Fragen und die Folgen verzerrter Daten für KI-gestützte Entscheidungen erkennen",
+   "Beschreiben, wie KI Branchen und Arbeitswelt verändert und welche Kompetenzen künftig gefragt sind"
+  ],
+  "aws-cloud-practitioner-essentials": [
+   "On-Premises, Hybrid-Cloud und reine Cloud als Bereitstellungsmodelle unterscheiden",
+   "Regionen, Availability Zones und Edge-Standorte der AWS-Infrastruktur erklären",
+   "Speicher- und Datenbankdienste von AWS nach Anwendungsfall auswählen",
+   "Das Modell der geteilten Verantwortung und Berechtigungen mit IAM erläutern",
+   "AWS-Preismodelle, konsolidierte Abrechnung und Supportpläne für Kostenfragen vergleichen"
+  ],
+  "aws-technical-essentials": [
+   "Zugriffe in der AWS Management Console mit AWS IAM einrichten",
+   "Amazon EC2, Container-Dienste und AWS Lambda voneinander abgrenzen",
+   "Eine Amazon VPC mit Routingtabellen und Sicherheitseinstellungen aufbauen",
+   "Eine Webanwendung mit einem Amazon-S3-Bucket und einer DynamoDB-Tabelle verbinden",
+   "Anwendungen mit Amazon CloudWatch überwachen und mit Load Balancing hochverfügbar machen"
+  ],
+  "az-104-microsoft-azure-administrator": [
+   "Benutzer, Gruppen und Self-Service-Kennwortzurücksetzung in Microsoft Entra ID verwalten",
+   "Azure-Rollen zuweisen und Governance mit Azure Policy, Ressourcensperren und Tags umsetzen",
+   "Speicherkonten mit Redundanz, SAS-Token und Firewallregeln einrichten",
+   "Ressourcen aus ARM-Vorlagen und Bicep-Dateien bereitstellen",
+   "VNets mit Peering, Netzwerksicherheitsgruppen und Load Balancern konfigurieren und mit Azure Monitor überwachen"
+  ],
+  "az-140-azure-virtual-desktop-specialty": [
+   "Hostpools und Sitzungshosts für Azure Virtual Desktop planen und bereitstellen",
+   "Images mit Azure VM Image Builder erstellen und in der Azure Compute Gallery ablegen",
+   "FSLogix-Profilcontainer und Speicher für Benutzerdaten einrichten",
+   "Zugriffe mit Microsoft Entra ID, Conditional Access und Azure RBAC absichern",
+   "RemoteApps veröffentlichen und automatische Skalierung in Hostpools einrichten"
+  ],
+  "az-305-azure-solutions-architect-expert": [
+   "Protokollierung, Log-Weiterleitung und Überwachung für Azure-Workloads entwerfen",
+   "Authentifizierung, Autorisierung sowie die Verwaltung von Geheimnissen, Zertifikaten und Schlüsseln planen",
+   "Verwaltungsgruppen, Abonnements, Ressourcengruppen und Tagging für Governance und Compliance strukturieren",
+   "Wiederherstellungsziele, Sicherung und Hochverfügbarkeit für Azure- und Hybrid-Workloads festlegen",
+   "Migrationen nach dem Cloud Adoption Framework bewerten und Entwürfe am Well-Architected Framework prüfen"
+  ],
+  "az-500-azure-security-engineer-associate": [
+   "Azure- und Microsoft-Entra-Rollen mit Privileged Identity Management und Conditional Access verwalten",
+   "Netzwerkzugriffe mit NSGs, Private Endpoints, Azure Firewall und Web Application Firewall einschränken",
+   "Schlüssel, Geheimnisse und Zertifikate in Azure Key Vault verwalten und rotieren",
+   "Richtlinien und Initiativen in Azure Policy erstellen, zuweisen und auswerten",
+   "Warnungen in Microsoft Defender for Cloud bearbeiten und Analyseregeln in Microsoft Sentinel einrichten"
+  ],
+  "az-700-azure-network-engineer-associate": [
+   "Adressräume, Subnetze sowie öffentliche und private DNS-Zonen für VNets planen",
+   "Site-to-Site- und Point-to-Site-VPN konfigurieren und Verbindungsprobleme eingrenzen",
+   "ExpressRoute-Anbindungen und eine Virtual-WAN-Architektur mit virtuellen Hubs entwerfen",
+   "Anwendungen über Azure Load Balancer, Application Gateway und Azure Front Door bereitstellen",
+   "Private Endpunkte, Netzwerksicherheitsgruppen und Azure Firewall einrichten"
+  ],
+  "az-900-microsoft-azure-grundlagen": [
+   "Öffentliche, private und hybride Cloud sowie IaaS, PaaS und SaaS unterscheiden",
+   "Regionen, Verfügbarkeitszonen, Abonnements und Verwaltungsgruppen in der Azure-Architektur einordnen",
+   "Virtuelle Maschinen, Container und Functions vergleichen sowie Zugriffsebenen und Redundanzoptionen von Azure Storage unterscheiden",
+   "Microsoft Entra ID, Multi-Faktor-Authentifizierung und bedingten Zugriff als Sicherheitsbausteine erklären",
+   "Kosten mit dem Preisrechner abschätzen und Azure Policy, Tags und Ressourcensperren benennen"
+  ],
+  "cisco-ccna": [
+   "Switches und Router über die Kommandozeile von Cisco IOS konfigurieren",
+   "IPv4-Subnetze berechnen und statische Routen für IPv4 und IPv6 einrichten",
+   "VLANs, Trunks, Routing zwischen VLANs und EtherChannel einrichten",
+   "Single-Area-OSPF einrichten und prüfen sowie NAT und PAT konfigurieren",
+   "Fernzugriff absichern, Port Security nutzen und Zugriffskontrolllisten für IPv4 anlegen"
+  ],
+  "cisco-ccnp-enterprise-professional": [
+   "OSPFv2/v3 mit mehreren Areas und eBGP zwischen direkt verbundenen Nachbarn konfigurieren",
+   "Fehler bei 802.1Q-Trunks, EtherChannels sowie RSTP und MST eingrenzen",
+   "VRF sowie GRE- und IPsec-Tunnel konfigurieren und prüfen",
+   "Gerätezugriff mit AAA, ACLs und Control Plane Policing (CoPP) absichern",
+   "NETCONF und RESTCONF konfigurieren, Python-Skripte lesen und JSON-Dateien erstellen"
+  ],
+  "comptia-a-plus": [
+   "Arbeitsspeicher, Prozessoren, Datenträger und Peripheriegeräte wie Drucker einbauen und einrichten",
+   "WLAN, Mobilfunkdaten und Zubehör über Bluetooth oder NFC an Mobilgeräten einrichten",
+   "Kleine Büro- und Heimnetze mit IP-Adressierung und VPN aufbauen",
+   "Windows mit Task-Manager, Eingabeaufforderung und Datenträgerverwaltung verwalten",
+   "Hardware-, Netzwerk- und Softwarefehler eingrenzen sowie Schadsoftware erkennen und entfernen"
+  ],
+  "comptia-cloud-plus": [
+   "Servicemodelle von IaaS bis FaaS und das Shared-Responsibility-Modell auf Cloud-Vorhaben anwenden",
+   "Migrationsstrategien für Workloads wählen und Ressourcen mit Infrastructure as Code bereitstellen",
+   "Sicherung, Wiederherstellung sowie Logging, Monitoring und Alarmierung für Cloud-Ressourcen einrichten",
+   "Cloud-Umgebungen mit IAM, Container-Absicherung und Schwachstellenmanagement schützen",
+   "Fehlkonfigurationen, nicht erreichbare Dienste wie DNS und offengelegte Zugangsdaten eingrenzen"
+  ],
+  "comptia-cysa-plus": [
+   "SIEM-Alarme auswerten und Endpunkte mit EDR und XDR untersuchen",
+   "Indicators of Compromise prüfen und Threat Hunting im eigenen Netz durchführen",
+   "Ergebnisse von Schwachstellen-Scans auswerten und Befunde mit EPSS priorisieren",
+   "Sicherheitsvorfälle nach festem Ablauf untersuchen und eindämmen",
+   "Schwachstellen- und Vorfallsberichte für technische und leitende Zielgruppen erstellen"
+  ],
+  "comptia-data-plus": [
+   "Daten über Abfragen und Datenintegration aus Datenbanken, APIs und Dateien zusammenführen",
+   "Fehlende Werte, Duplikate und Ausreißer finden und Datensätze bereinigen",
+   "Statistische Methoden auswählen und Analyseergebnisse für die jeweiligen Empfänger aufbereiten",
+   "Diagramme, Dashboards und Berichte erstellen, bereitstellen und auf Fehler prüfen",
+   "Data Lineage dokumentieren und Daten mit Zugriffskontrolle, Verschlüsselung und Maskierung schützen"
+  ],
+  "comptia-linux-plus": [
+   "Speicher mit LVM, RAID und Partitionen einrichten und Netzwerkschnittstellen konfigurieren",
+   "Benutzer, Gruppen, Dateiberechtigungen, Pakete und Dienste auf Linux-Systemen verwalten",
+   "Linux-Systeme mit sudo, Firewalls wie nftables und Authentifizierung über PAM härten",
+   "Wiederkehrende Aufgaben mit Shell-Skripten, Python, Git und Ansible automatisieren",
+   "Boot-, Netzwerk-, SELinux- und Leistungsprobleme anhand von Logs eingrenzen"
+  ],
+  "comptia-network-plus": [
+   "IPv4-Netze mit Subnetting planen und Grundlagen von IPv6 anwenden",
+   "Routing, NAT/PAT, VLANs, Spanning Tree und WLAN-Verschlüsselung einrichten",
+   "Netzwerkdienste wie DHCP, DNS und NTP betreiben und überwachen",
+   "Typische Netzwerkangriffe erkennen und Segmentierung als Schutzmaßnahme einsetzen",
+   "Störungen an Kabeln, Schnittstellen und Netzwerkdiensten mit fester Methode eingrenzen"
+  ],
+  "comptia-pentest-plus": [
+   "Umfang, Rules of Engagement und Autorisierung für einen Penetrationstest festlegen",
+   "Ziele mit OSINT, Nmap und Wireshark erkunden und Dienste enumerieren",
+   "Scan-Ergebnisse aus Nessus oder OpenVAS validieren und Fehlalarme erkennen",
+   "Angriffe wie SQL Injection, Pass-the-Hash und Rechteausweitung in freigegebenen Tests durchführen",
+   "Testberichte mit Befunden, Angriffsverlauf und Empfehlungen zur Behebung erstellen"
+  ],
+  "comptia-security-plus": [
+   "Bedrohungsakteure, Angriffsvektoren und Schwachstellen in Anwendungen und Systemen einordnen",
+   "Passende Sicherheitskontrollen und Techniken zur Risikominderung auswählen",
+   "Konten mit Multifaktor-Authentifizierung, Single Sign-on und abgesicherten privilegierten Zugriffen schützen",
+   "PKI, Verschlüsselung, Hashing und digitale Signaturen zum Schutz von Daten einsetzen",
+   "Sicherheitsvorfälle entlang der Phasen der Vorfallsbehandlung untersuchen und dabei Datenquellen und Grundlagen der digitalen Forensik nutzen"
+  ],
+  "dp-300-azure-database-administrator-associate": [
+   "Azure SQL Database, Managed Instance und SQL Server auf Azure-VMs bereitstellen",
+   "Microsoft Entra ID-Authentifizierung und Berechtigungen nach dem Prinzip der geringsten Rechte einrichten",
+   "Daten mit Transparent Data Encryption, Always Encrypted und dynamischer Datenmaskierung schützen",
+   "Abfrageleistung mit Query Store, dynamischen Verwaltungssichten und Ausführungsplänen analysieren",
+   "Sicherung, aktive Georeplikation und Failovergruppen anhand von RPO und RTO planen"
+  ],
+  "dp-601-implementing-a-lakehouse-with-microsoft-fabric": [
+   "Lakehouse in Microsoft Fabric anlegen und Daten mit SQL und Spark abfragen",
+   "Daten mit DataFrames und Spark SQL in Spark-Notebooks analysieren und umwandeln",
+   "Delta-Tabellen mit Spark erstellen, verwalten und optimieren",
+   "Daten mit Dataflows Gen2 und Power Query Online aufnehmen und umwandeln",
+   "Lakehouse nach der Medallion-Architektur in Bronze-, Silber- und Gold-Schicht gliedern"
+  ],
+  "dp-900-microsoft-azure-daten-grundlagen": [
+   "Strukturierte, halbstrukturierte und unstrukturierte Daten sowie transaktionale und analytische Workloads unterscheiden",
+   "Tabellen, Schlüssel, Beziehungen und Normalisierung im relationalen Modell erklären",
+   "Zwischen Azure SQL Database, Azure SQL Managed Instance und SQL Server auf Azure-VMs nach Einsatzszenario wählen",
+   "Azure Blob Storage, Azure Files, Azure Table Storage und Azure Cosmos DB unterscheiden",
+   "Passende Visualisierungen in Power BI für unterschiedliche Daten wählen"
+  ],
+  "ec-council-certified-ethical-hacker": [
+   "Footprinting, Reconnaissance, Netzwerk-Scans und Enumeration in autorisierten Tests durchführen",
+   "Sicherheitslücken im Netzwerk einer Zielorganisation aufspüren und Methoden des System Hacking erklären",
+   "Malware-Arten, Social Engineering und Versuche von Identitätsdiebstahl erkennen",
+   "Methodik von Angriffen auf Webserver und Webanwendungen erklären und Gegenmaßnahmen gegen SQL Injection benennen",
+   "Angriffsvektoren bei WLAN, Android, iOS, IoT und OT benennen"
+  ],
+  "exin-agile-scrum-foundation": [
+   "Inhalt des Agilen Manifests und agile Methoden wie XP, DSDM und Kanban erklären",
+   "Scrum-Rollen und Scrum-Events vom Sprint bis zur Sprint Retrospektive erklären",
+   "Gute User Storys erkennen sowie Einträge im Product Backlog verfeinern und ordnen",
+   "Mit Planning Poker und Story Points schätzen und Velocity ermitteln",
+   "Arbeitsfortschritt mit Kanban-Boards sowie Burn-down- und Burn-up-Charts sichtbar machen"
+  ],
+  "github-copilot-fundamentals": [
+   "Code mit Inline-Vorschlägen und Copilot Chat erzeugen, erklären und umgestalten",
+   "Wirksame Prompts mit Zero-Shot- und Few-Shot-Techniken und passendem Kontext formulieren",
+   "Entwicklungsaufgaben im Agentenmodus bearbeiten und den GitHub MCP Server in VS Code einrichten",
+   "Unit-Tests mit Randfällen erstellen und Pull-Request-Zusammenfassungen mit Copilot erzeugen",
+   "Inhaltsausschlüsse, Filter für öffentlichen Code und Richtlinien auf Organisationsebene konfigurieren"
+  ],
+  "introduction-to-python": [
+   "Python installieren und Code in Jupyter Notebooks schreiben und ausführen",
+   "Mit grundlegenden Datentypen und Datenstrukturen arbeiten und den Programmablauf mit Bedingungen und Schleifen steuern",
+   "Eigene Funktionen definieren, Module einbinden und Code mit Tests überprüfen",
+   "Klassen und Objekte nach den Grundprinzipien der objektorientierten Programmierung anlegen",
+   "Dateien lesen und schreiben und wiederkehrende Aufgaben mit Skripten automatisieren"
+  ],
+  "isaca-cisa": [
+   "IS-Audits nach ISACA-Standards risikobasiert planen und Kontrollarten unterscheiden",
+   "Prüfungsnachweise mit Stichproben und Datenanalysen erheben und Auditergebnisse berichten",
+   "IT-Governance, Data Governance und Lieferantensteuerung einer Organisation beurteilen",
+   "Systemeinführungen vom Business Case bis zum Post-Implementation Review prüfen",
+   "Incident-, Change- und Patch-Management sowie Business-Continuity- und Disaster-Recovery-Pläne auditieren"
+  ],
+  "isaca-cism": [
+   "Eine Sicherheitsstrategie mit Budget und Business Case an Unternehmenszielen ausrichten",
+   "Bedrohungen, Schwachstellen und Kontrolllücken analysieren und Optionen zur Risikobehandlung auswählen",
+   "Informationswerte klassifizieren, passende Kontrollen auswählen und Kennzahlen dafür entwickeln",
+   "Externe Dienstleister steuern und Awareness-Maßnahmen im Sicherheitsprogramm verankern",
+   "Sicherheitsvorfälle klassifizieren, eindämmen, eskalieren und mit Lessons Learned nachbereiten"
+  ],
+  "isaca-crisc": [
+   "Risikoprofil, Risikoappetit und Risikotoleranz im Enterprise Risk Management bestimmen",
+   "Risikoszenarien mit Threat Modeling entwickeln und im Risikoregister bewerten",
+   "Eine Business Impact Analysis durchführen und inhärentes Risiko und Restrisiko bestimmen",
+   "Kontrollen auswählen, entwerfen, einführen und mit passenden Testmethoden prüfen",
+   "Risiken mit KRIs, KCIs und KPIs überwachen und in Dashboards berichten"
+  ],
+  "isc2-ccsp": [
+   "Cloud Service Provider bewerten und Designprinzipien für sichere Cloud-Umgebungen anwenden",
+   "Cloud-Daten klassifizieren und mit Information Rights Management, Aufbewahrung und Löschung schützen",
+   "Sicherheitskontrollen sowie Business Continuity und Disaster Recovery für Cloud-Infrastruktur planen",
+   "Secure Software Development Life Cycle und Identity and Access Management für Cloud-Anwendungen anwenden",
+   "Rechtliche und datenschutzrechtliche Anforderungen bei Cloud-Verträgen und Auditprozessen berücksichtigen"
+  ],
+  "isc2-cissp": [
+   "Risiken mit Threat Modeling bewerten, auch in der Lieferkette",
+   "Daten und Assets klassifizieren und über ihren gesamten Lebenszyklus schützen",
+   "Sichere Netzwerkarchitekturen entwerfen und passende kryptografische Lösungen auswählen",
+   "Zugriffe mit RBAC, MAC, DAC oder ABAC und föderierten Identitäten steuern",
+   "Sicherheitskontrollen testen sowie Incident-, Patch- und Änderungsmanagement im Betrieb umsetzen"
+  ],
+  "istqb-certified-tester-foundation": [
+   "Testfälle mit Äquivalenzklassenbildung, Grenzwertanalyse, Entscheidungstabellen und Zustandsübergangstest ableiten",
+   "Anweisungs- und Zweigüberdeckung bestimmen und explorative Tests durchführen",
+   "Reviews durchführen und Akzeptanzkriterien für User-Storys gemeinsam festlegen",
+   "Ein Testkonzept mit Eingangs- und Endekriterien erstellen und Produktrisiken steuern",
+   "Fehlerberichte verständlich aufbauen und Nutzen und Risiken der Testautomatisierung abwägen"
+  ],
+  "itil-4-foundation": [
+   "Services und ihren Wert für Kunden, Anwender und Stakeholder beschreiben",
+   "Die vier Dimensionen des Servicemanagements unterscheiden: Organisationen und Menschen, Information und Technologie, Partner und Lieferanten, Wertströme und Prozesse",
+   "Service Value System, Governance und Service Value Chain im Zusammenhang erklären",
+   "Die sieben Leitprinzipien zur Anpassung von ITIL-Praktiken nutzen",
+   "Problem Management, Service Level Agreements und KPIs zur Bewertung der Serviceleistung erklären"
+  ],
+  "md-102-endpoint-administrator-associate": [
+   "Geräte in Microsoft Entra ID aufnehmen und dynamische Gerätegruppen anlegen",
+   "Windows-Geräte mit Windows Autopilot bereitstellen und auf Windows 11 aktualisieren",
+   "Konfigurationsprofile für Windows, macOS, iOS und Android in Microsoft Intune erstellen",
+   "Compliance-Richtlinien mit bedingtem Zugriff verknüpfen und Defender for Endpoint einbinden",
+   "Win32-, Store- und Microsoft 365 Apps verteilen und mit App-Schutzrichtlinien absichern"
+  ],
+  "ms-102-microsoft-365-administrator": [
+   "Microsoft-365-Mandanten anlegen, Domänen hinzufügen und Lizenzen gruppenbasiert zuweisen",
+   "Identitätssynchronisierung mit Microsoft Entra Connect Sync oder Cloud Sync einrichten",
+   "Bedingten Zugriff planen und MFA über Richtlinien erzwingen",
+   "Vorfälle und Warnungen in Microsoft Defender XDR mit Advanced Hunting bearbeiten",
+   "Vertraulichkeitsbezeichnungen, Aufbewahrung und DLP-Richtlinien in Microsoft Purview umsetzen"
+  ],
+  "ms-700-managing-microsoft-teams": [
+   "Bandbreite mit dem Teams Network Planner berechnen und Ports und Protokolle für Microsoft Teams festlegen",
+   "Externen Zugriff und Gastzugriff im Teams Admin Center und in Microsoft Entra ID konfigurieren",
+   "Standard-, private und geteilte Kanäle sowie Nachrichten- und App-Richtlinien verwalten",
+   "Telefonnummern zuweisen und automatische Telefonzentralen sowie Anrufwarteschlangen in Teams Phone einrichten",
+   "Sprach- und Besprechungsqualität überwachen, Clientprotokolle sammeln und Probleme beim Beitritt zu Besprechungen eingrenzen"
+  ],
+  "pecb-iso-27001-foundation": [
+   "Begriffe, Prinzipien und Konzepte des Informationssicherheitsmanagements nach ISO/IEC 27001:2022 beschreiben",
+   "Die wichtigsten Anforderungen der Norm an ein ISMS erläutern",
+   "Die Rolle von ISMS-Politik, Verfahren und der Verpflichtung der Leitung erklären",
+   "Ansätze und Methoden für Einführung und Betrieb eines ISMS benennen",
+   "Leistungsmessung, internes Audit, Managementbewertung und fortlaufende Verbesserung als Bestandteile eines ISMS beschreiben"
+  ],
+  "pl-300-power-bi-data-analyst": [
+   "Daten aus Excel, relationalen Datenbanken und NoSQL-Quellen in Power BI laden",
+   "Daten mit Power Query bereinigen und Spalten zur Qualitätsprüfung profilieren",
+   "Ein semantisches Modell mit Beziehungen, Hierarchien und Feldparametern konfigurieren",
+   "DAX-Measures mit verändertem Filterkontext und Zeitintelligenzfunktionen schreiben",
+   "Berichte im Power BI-Dienst mit Gateways, geplanter Aktualisierung und Sicherheit auf Zeilenebene bereitstellen"
+  ],
+  "pl-900-power-platform-fundamentals": [
+   "Power Apps, Power Automate, Power Pages und Microsoft Dataverse nach Einsatzzweck unterscheiden",
+   "Tabellen, Spalten und Beziehungen in Microsoft Dataverse mit KI-Unterstützung anlegen",
+   "Canvas-Apps und modellgesteuerte Apps für passende Einsatzfälle auswählen",
+   "Cloud-Flows mit Triggern und Aktionen von Konnektoren in Power Automate erstellen",
+   "Agents in Microsoft Copilot Studio mit Themen, Wissensquellen und Kanälen aufbauen"
+  ],
+  "prince2-7-foundation": [
+   "Die sieben Prinzipien, Praktiken und Prozesse von PRINCE2 7 erklären",
+   "Rollen und Verantwortlichkeiten in der PRINCE2-Projektorganisation zuordnen",
+   "PRINCE2 an Größe, Komplexität und Umfeld eines Projekts anpassen",
+   "Nachhaltigkeit, digitale Werkzeuge und Projektdaten als Teil der Projektleistung berücksichtigen",
+   "Den Einsatz von PRINCE2 zusammen mit Agile, Lean und ITIL beschreiben"
+  ],
+  "prince2-7-practitioner": [
+   "Die sieben Prinzipien von PRINCE2 7 auf konkrete Projektsituationen anwenden",
+   "Managementansätze für Risiko, Qualität und Änderungen festlegen",
+   "Aktivitäten der sieben Prozesse den passenden Projektrollen zuordnen",
+   "Zusammenarbeit und transparente Kommunikation zwischen den Stakeholdern gestalten",
+   "PRINCE2 auf Größe, Kontext und Komplexität eines Projekts zuschneiden"
+  ],
+  "sc-100-cybersecurity-architect-expert": [
+   "Ransomware-Abwehr sowie sichere Sicherung und Wiederherstellung (BCDR) entwerfen",
+   "Erkennung und Reaktion mit XDR und SIEM sowie SOAR-Automatisierung mit Microsoft Sentinel und Microsoft Defender XDR entwerfen",
+   "Conditional Access an der Zero-Trust-Strategie ausrichten und privilegierte Rollen mit PIM und Zugriffsüberprüfungen absichern",
+   "Compliance-Anforderungen mit Microsoft Purview und Azure Policy in Sicherheitskontrollen übersetzen",
+   "Sicherheitsstatus mit Microsoft Defender for Cloud, Secure Score und Microsoft Security Exposure Management bewerten"
+  ],
+  "sc-200-security-operations-analyst-associate": [
+   "Vorfälle im Microsoft Defender-Portal untersuchen und Phishing mit Microsoft Defender for Office 365 beheben",
+   "Geräte mit Microsoft Defender for Endpoint einbinden, untersuchen und bei Bedarf isolieren",
+   "KQL-Abfragen über mehrere Tabellen für Microsoft Sentinel schreiben",
+   "Defender XDR per Datenconnector an Microsoft Sentinel anbinden und Windows-Ereignisse, CEF und Syslog erfassen",
+   "Analyseregeln, Playbooks und Hunting-Abfragen in Microsoft Sentinel erstellen"
+  ],
+  "sc-300-microsoft-identity-and-access-administrator": [
+   "Benutzer, Gruppen, Gäste und mandantenübergreifenden Zugriff in Microsoft Entra ID verwalten",
+   "Hybride Identität mit Microsoft Entra Connect Sync oder Microsoft Entra Cloud Sync implementieren",
+   "MFA, Passkeys (FIDO2) und Self-Service-Kennwortzurücksetzung konfigurieren",
+   "Richtlinien für bedingten Zugriff planen, testen und Fehler eingrenzen",
+   "Zugriffspakete, Zugriffsüberprüfungen und Privileged Identity Management für Rollen einrichten"
+  ],
+  "sc-900-security-compliance-identity-fundamentals": [
+   "Modell der gemeinsamen Verantwortung, Zero Trust und Verschlüsselung erklären",
+   "Funktionen von Microsoft Entra ID wie MFA und bedingten Zugriff beschreiben",
+   "Aufgaben von Microsoft Defender for Cloud, Microsoft Sentinel und Microsoft Defender XDR unterscheiden",
+   "Datenklassifizierung, Vertraulichkeitsbezeichnungen und Data Loss Prevention in Microsoft Purview beschreiben",
+   "Compliance Manager, eDiscovery und Audit in Microsoft Purview beschreiben"
+  ],
+  "tableau-desktop-i-fundamentals": [
+   "Eigene Daten in Tableau Desktop anbinden und die Datenquelle bearbeiten und speichern",
+   "Ansichten sortieren und Daten nach Datumswerten aufschlüsseln",
+   "Karten, Heatmaps und Diagramme mit doppelter Achse erstellen",
+   "Berechnungen und schnelle Tabellenberechnungen anlegen",
+   "Mehrere Ansichten zu einem interaktiven Dashboard kombinieren und bereitstellen"
+  ],
+  "tableau-desktop-ii-intermediate": [
+   "Daten aus mehreren Tabellen mit Joins, Unions und Beziehungen kombinieren",
+   "Extrakte aus logischen und physischen Tabellen konfigurieren",
+   "Berechnete Felder und LOD-Ausdrücke erstellen",
+   "Bullet-Diagramme, Histogramme und Boxplots erstellen und mit Referenzlinien und Referenzbändern ergänzen",
+   "Dashboards mit Filtern, Aktionen und Parameteraktionen interaktiv gestalten"
+  ]
+ }
+}
