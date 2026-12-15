@@ -123,4 +123,29 @@ function fixCards(html, durationOf) {
 // A search snippet should not open with a missing fact.
 const fixDescription = (html) => html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*?): Dauer auf Anfrage, /g, '$1: ');
 
-module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, catalogDays, fixCards, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays};
+// Short template snippets ("Online-Training, Agenda und Beratung anfragen") get the subject of the course
+// instead. Built only from the heading, the intro and the fact list of the same page, and rebuilt on every
+// run so that a changed duration or language is followed.
+const DESCRIPTION_ENDS = [' Beratung und Angebot bei New Horizons München.', ' Beratung und Angebot bei New Horizons.', ' Beratung bei New Horizons.', ' Beratung anfragen.', ''];
+const plainLength = (s) => s.replace(/&[a-z]+;|&#\d+;/g, '&').length;
+function fillDescription(html) {
+  const current = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  const clean = (m) => (m?.[1] || '').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;').replace(/\s+/g, ' ').trim();
+  const title = clean(html.match(/<h1>([\s\S]*?)<\/h1>/));
+  const intro = clean(html.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/));
+  if (!current || !title || !intro) return html;
+  const head = `${title}: ${intro}`;
+  if (plainLength(current) >= 120 && !current.startsWith(head)) return html;
+  const facts = clean(html.match(/<ul class="course-facts">([\s\S]*?)<\/ul>/)?.[1].replace(/<\/li>/g, '|').match(/([\s\S]*)/));
+  const fact = (name) => facts.match(new RegExp(`${name}: ([^|]+)`))?.[1].trim();
+  const days = fact('Dauer'), language = fact('Sprache');
+  const known = days && !/Anfrage/.test(days) ? days : '';
+  const spoken = language ? `auf ${language}` : '';
+  // The fullest version that fits into a search snippet wins.
+  const details = [[known, spoken].filter(Boolean).join(' '), known, ''].map((d) => (d ? ` ${d[0].toUpperCase()}${d.slice(1)}.` : ''));
+  const next = details.flatMap((d) => DESCRIPTION_ENDS.map((end) => head + d + end)).find((d) => plainLength(d) <= 160);
+  if (!next) return html;
+  return html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, (m, start) => `${start}${next}"`);
+}
+
+module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, catalogDays, fixCards, fillDescription, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays};

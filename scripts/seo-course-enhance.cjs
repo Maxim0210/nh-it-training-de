@@ -523,7 +523,7 @@ function enhanceCourse(html, file) {
   out = applyExamFacts(out, file);
   out = applyOutcomes(out, file);
   if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = applyCourseFaq(out, file, page);
-  if (indexable) out = FIXES.fixDescription(FIXES.fixRelated(FIXES.fixTheme(out), slug, courseTitle));
+  if (indexable) out = FIXES.fillDescription(FIXES.fixDescription(FIXES.fixRelated(FIXES.fixTheme(out), slug, courseTitle)));
   const robots = INDEXABLE.has(file.replace(/\.html$/, '')) ? ROBOTS_INDEX : ROBOTS_NOINDEX;
   out = out.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = schulungTitle(out, file);

@@ -106,3 +106,19 @@ test('catalogue and topic cards show the duration of the course page', () => {
     assert.equal(F.fixCards(html, (slug) => (indexable.includes(slug) ? known(slug) : null)), html, file);
   }
 });
+
+test('descriptions of indexable pages are unique, long enough and repeat the duration shown', () => {
+  const seen = new Map();
+  for (const slug of indexable) {
+    const html = page(slug);
+    const d = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    const length = d.replace(/&[a-z]+;/g, '&').length;
+    assert.ok(length >= 120 && length <= 160, `${slug}: ${length}`);
+    assert.ok(!seen.has(d), `${slug} = ${seen.get(d)}`);
+    seen.set(d, slug);
+    assert.equal(html.match(/<meta property="og:description" content="([^"]*)"/)?.[1] ?? d, d, slug);
+    const said = d.match(/(\d+) Tage?\b/)?.[0];
+    const shown = html.match(/<li>Dauer: ([^<]+)<\/li>/)?.[1];
+    if (said && shown) assert.equal(said, shown, slug);
+  }
+});
