@@ -1,0 +1,120 @@
+// Content corrections for the indexable course pages (2026-12-15). Pure string functions, safe to rerun.
+const {related: RELATED} = require('./related-courses.json');
+
+const UNKNOWN = 'Dauer auf Anfrage';
+
+// Duration of the official Microsoft course, read from learn.microsoft.com/en-us/training/courses/<code>t00 on 2026-12-15.
+const VENDOR_DAYS = {
+  'az-140-azure-virtual-desktop-specialty': 4,
+  'az-305-azure-solutions-architect-expert': 4,
+  'az-700-azure-network-engineer-associate': 3,
+  'dp-300-azure-database-administrator-associate': 4,
+  'md-102-endpoint-administrator-associate': 5,
+  'ms-700-managing-microsoft-teams': 4,
+  'pl-900-power-platform-fundamentals': 1,
+  'sc-100-cybersecurity-architect-expert': 4,
+  'sc-200-security-operations-analyst-associate': 4,
+  'sc-900-security-compliance-identity-fundamentals': 1,
+};
+const dayLabel = (n) => `${n} ${n === 1 ? 'Tag' : 'Tage'}`;
+
+// The topic label in the hero decides the topic link at the end of the page.
+const TOPIC_LINKS = {
+  Cloud: ['thema-cloud', 'Cloud und Azure'],
+  'Cloud und Azure': ['thema-cloud', 'Cloud und Azure'],
+  Cybersecurity: ['thema-security', 'Cybersecurity'],
+  'Data, Power BI und Python': ['thema-data', 'Data, Power BI und Python'],
+  'Power Platform': ['thema-data', 'Data, Power BI und Python'],
+  'Governance, Risiko und Compliance': ['thema-compliance', 'Governance, Risiko und Compliance'],
+  'Networking, Linux und Virtualisierung': ['thema-network', 'Networking, Linux und Virtualisierung'],
+  'Office und Microsoft 365': ['thema-office', 'Office und Microsoft 365'],
+  'Microsoft 365': ['thema-office', 'Office und Microsoft 365'],
+};
+
+// AWS and vendor-neutral courses are not Azure courses; PL-900 no longer covers Power BI.
+const THEME_FIXES = {
+  'aws-cloud-practitioner-essentials': ['Cloud und Azure', 'Cloud'],
+  'aws-technical-essentials': ['Cloud und Azure', 'Cloud'],
+  'comptia-cloud-plus': ['Cloud und Azure', 'Cloud'],
+  'pl-900-power-platform-fundamentals': ['Data, Power BI und Python', 'Power Platform'],
+};
+
+// Wording fixes that also apply to the catalogue, brand and topic pages.
+const TEXT_FIXES = [
+  ['EXIN Agile SCRUM', 'EXIN Agile Scrum'],
+  ['Grundlagen zu Power Apps, Power Automate, Power BI, Dataverse und Low-Code-Prozessen.', 'Grundlagen zu Power Apps, Power Automate, Power Pages, Dataverse und Agents in Copilot Studio.'],
+];
+const LIST_PAGES = ['kurskatalog.html', 'trainings/advanced-search.html', 'trainings/arbeitnehmer.html', 'trainings/brand-exin.html', 'trainings/brand-microsoft.html', 'trainings/thema-data.html', 'trainings/thema-devops.html', 'trainings/thema-office.html', 'trainings/thema-pm.html'];
+const fixText = (html) => TEXT_FIXES.reduce((out, [from, to]) => out.split(from).join(to), html);
+
+// Days of the published dates, or null unless every row is one block of weekdays of the same length.
+function publishedDays(rows) {
+  const lengths = new Set(rows.map(({start, end}) => {
+    if (!end) return 0;
+    const from = Date.parse(`${start}T00:00:00Z`);
+    const days = Math.round((Date.parse(`${end}T00:00:00Z`) - from) / 864e5) + 1;
+    const first = new Date(from).getUTCDay();
+    return days >= 1 && first >= 1 && first + days - 1 <= 5 ? days : 0;
+  }));
+  const [days] = lengths;
+  return lengths.size === 1 && days ? days : null;
+}
+
+// Only fills in a duration the page does not know yet, and only if the dates do not contradict the vendor.
+function fixDuration(html, slug, rows) {
+  if (!html.includes(UNKNOWN)) return html;
+  const days = publishedDays(rows);
+  const vendor = VENDOR_DAYS[slug];
+  if (!days || (vendor && vendor !== days)) return html;
+  return html.split(UNKNOWN).join(dayLabel(days));
+}
+
+// Fact line for pages whose own duration stays open.
+const vendorDuration = (slug) => (VENDOR_DAYS[slug] ? dayLabel(VENDOR_DAYS[slug]) : null);
+
+function fixThemeBefore(html, slug) {
+  const fix = THEME_FIXES[slug];
+  if (!fix) return html;
+  const [from, to] = fix;
+  return html
+    .replace(/(<p class="eyebrow">[^<|]*\| )([^<]*)(<\/p>)/, (m, a, theme, b) => (theme === from ? a + to + b : m))
+    .replace(/("about":\[[^\]]*?)"([^"]*)"(?=[^\]]*\])/g, (m) => m.split(`"${from}"`).join(`"${to}"`));
+}
+
+// Caption and topic link follow the topic label in the hero.
+function fixTheme(html) {
+  const theme = html.match(/<p class="eyebrow">[^<|]*\|\s*([^<]*?)\s*<\/p>/)?.[1];
+  const link = TOPIC_LINKS[theme];
+  if (!link) return html;
+  return html
+    .replace(/<strong>[^<]*: Kursinhalte, Format und Beratung<\/strong>/, () => `<strong>${theme}: Kursinhalte, Format und Beratung</strong>`)
+    .replace(/(<div class="seo-course-links">[\s\S]*?)<a href="\.\.\/trainings\/thema-[a-z]+\.html">[^<]*<\/a>/, (m, a) => `${a}<a href="../trainings/${link[0]}.html">Kurse zu ${link[1]}</a>`);
+}
+
+// titleOf(slug) returns the escaped h1 of the target page.
+function fixRelated(html, slug, titleOf) {
+  const targets = RELATED[slug];
+  if (!targets) return html;
+  const links = targets.map((t) => `<a href="../kurse/${t}.html">${titleOf(t)}</a>`).join('');
+  return html.replace(/<div class="related-courses"><h2>Passende (?:Anschlusskurse|weitere Kurse)<\/h2>[\s\S]*?<\/div>/, () => `<div class="related-courses"><h2>Passende weitere Kurse</h2>${links}</div>`);
+}
+
+// Cards and table rows repeat duration and topic of one course; keep them equal to its page.
+// durationOf(slug) returns the duration shown on the course page.
+function fixCards(html, durationOf) {
+  return html.replace(/<(article|tr)\b[^>]*>(?:(?!<\1\b)[\s\S])*?<\/\1>/g, (block) => {
+    const slugs = new Set([...block.matchAll(/href="(?:\.\.\/)?kurse\/([^"#?]+)\.html"/g)].map((m) => m[1]));
+    if (slugs.size !== 1) return block;
+    const [slug] = slugs;
+    const duration = durationOf(slug);
+    let out = duration ? block.split(UNKNOWN).join(duration) : block;
+    const theme = THEME_FIXES[slug];
+    if (theme) out = out.split(`<p>${theme[0]}: `).join(`<p>${theme[1]}: `).split(`<td>${theme[0]}</td>`).join(`<td>${theme[1]}</td>`);
+    return out;
+  });
+}
+
+// A search snippet should not open with a missing fact.
+const fixDescription = (html) => html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*?): Dauer auf Anfrage, /g, '$1: ');
+
+module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, fixCards, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays, vendorDuration};

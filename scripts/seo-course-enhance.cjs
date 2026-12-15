@@ -5,6 +5,7 @@ const path = require('node:path');
 const {CITY_FILES, enhanceCity} = require('./seo-city-pages.cjs');
 const {TOPIC_FILES, enhanceTopic} = require('./seo-topic-pages.cjs');
 const {applyExamFacts} = require('./seo-exam-facts.cjs');
+const FIXES = require('./seo-course-fixes.cjs');
 const OUTCOMES = require('./course-outcomes.json').courses;
 const COPY_TABLE = require('./course-copy-table.json');
 // Non-Microsoft exam status, checked against the vendors on 2026-11-10.
@@ -298,11 +299,11 @@ function rowEnd(start, label) {
   return end >= start ? end : null;
 }
 
-function upcoming(html) {
+function upcoming(html, includePast = false) {
   const rows = [];
   for (const [, start, body] of html.matchAll(/<li data-course-start="(\d{4}-\d{2}-\d{2})"[^>]*>([\s\S]*?)<\/li>/g)) {
     // Same policy as the catalogue: a date-only start expires at the beginning of its day.
-    if (start <= today) continue;
+    if (start <= today && !includePast) continue;
     const gross = body.match(/([\d.]+,\d{2})\s*€\s*inkl\.\s*MwSt/)?.[1];
     rows.push({
       start,
@@ -349,6 +350,7 @@ function approvedCourse(html) {
 function summary(page) {
   const facts = [];
   if (page.duration && page.duration !== 'Dauer auf Anfrage') facts.push(`Dauer: ${page.duration}`);
+  else if (page.vendorDuration) facts.push(`Dauer laut Microsoft: ${page.vendorDuration}`);
   if (page.language) facts.push(`Sprache: ${page.language}`);
   if (page.form) facts.push(`Durchführung: ${page.form}`);
   if (page.examFact) facts.push(page.examFact);
@@ -462,13 +464,17 @@ function updateSchema(html, page, file) {
 }
 
 function enhanceCourse(html, file) {
+  const slug = file.replace(/\.html$/, '');
+  const indexable = INDEXABLE.has(slug);
+  html = FIXES.fixText(html);
+  if (indexable) html = FIXES.fixThemeBefore(FIXES.fixDuration(html, slug, upcoming(html, true)), slug);
   const metaBlock = html.match(/<div class="course-hero-meta">([\s\S]*?)<\/div>/)?.[1];
   const title = text(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || '');
   const hero = html.match(/<p class="hero-text">([\s\S]*?)<\/p>/)?.[1].trim();
   if (!metaBlock || !title || !hero) { console.warn(`Skipped: ${file}`); return html; }
   const [duration, language, form] = [...metaBlock.matchAll(/<span>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
   const theme = text(html.match(/<p class="eyebrow">([\s\S]*?)<\/p>/)?.[1] || '').split('|')[1]?.trim();
-  const page = {title, hero, duration, language, form, theme, rows: upcoming(html), examFact: examFact(title, file)};
+  const page = {title, hero, duration, language, form, theme, rows: upcoming(html), examFact: examFact(title, file), vendorDuration: indexable ? FIXES.vendorDuration(slug) : null};
 
   let out = html.replace(/\s*<!-- course-summary-start -->[\s\S]*?<!-- course-summary-end -->/, '');
   out = out.replace(/(<section class="detail-block compact-intro">)/, () => `<section class="detail-block compact-intro">\n            ${summary(page)}`);
@@ -517,7 +523,8 @@ function enhanceCourse(html, file) {
   out = applyContent(out, file);
   out = applyExamFacts(out, file);
   out = applyOutcomes(out, file);
-  if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = applyCourseFaq(out, file);
+  if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = applyCourseFaq(out, file, page);
+  if (indexable) out = FIXES.fixDescription(FIXES.fixRelated(FIXES.fixTheme(out), slug, courseTitle));
   const robots = INDEXABLE.has(file.replace(/\.html$/, '')) ? ROBOTS_INDEX : ROBOTS_NOINDEX;
   out = out.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   if (INDEXABLE.has(file.replace(/\.html$/, ''))) out = schulungTitle(out, file);
@@ -544,6 +551,9 @@ function schulungTitle(html, file) {
   const title = options.find((t) => t.replace(/&amp;/g, '&').length <= 60);
   return title ? html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`) : html;
 }
+
+// Heading of another course page, for links between courses.
+const courseTitle = (slug) => FIXES.fixText(fs.readFileSync(path.join('kurse', `${slug}.html`), 'utf8').match(/<h1>([\s\S]*?)<\/h1>/)[1].trim());
 
 function enhanceHome(html) {
   const faq = html.match(/<section class="section faq">([\s\S]*?)<\/section>/)?.[1];
@@ -589,6 +599,7 @@ const FAQ_RULES = [
     else if (f.online) parts.push(`Ja, der Kurs findet als Live-Training mit Trainer statt. Durchführung: ${f.format}.`);
     else parts.push(`Der Kurs ist als ${f.format} mit Trainer geplant. Ob eine Online-Teilnahme möglich ist, klären wir in der Beratung.`);
     if (f.duration && !/Anfrage/.test(f.duration)) parts.push(`Er dauert ${f.duration}.`);
+    else if (f.vendorDuration) parts.push(`Für den offiziellen Kurs gibt Microsoft ${f.vendorDuration} an.`);
     if (f.language) parts.push(`Kurssprache: ${f.language}.`);
     parts.push(f.hasDates ? 'Die nächsten Termine stehen oben unter „Starttermine und Preise“.' : 'Termine und Preise nennen wir auf Anfrage.');
     return parts.join(' ');
@@ -596,7 +607,7 @@ const FAQ_RULES = [
   [/^Für wen eignet sich .+\?$/, (f) => f.audience],
   [/^Wie bekomme ich Termin und Beratung für .+\?$/, () => 'Rufen Sie Max Dilewski an (089 997 409 352) oder schreiben Sie an max.dilewski@nhacademy.de. Mit Bildungsgutschein wenden Sie sich an die Ansprechpartner für Arbeitsuchende in München, Nürnberg oder Stuttgart.'],
 ];
-function applyCourseFaq(html, file) {
+function applyCourseFaq(html, file, page) {
   const content = COURSE_CONTENT[file.replace(/\.html$/, '')];
   if (!content) return html;
   const main = html.match(/<main[\s\S]*<\/main>/)?.[0] || '';
@@ -606,7 +617,8 @@ function applyCourseFaq(html, file) {
     format, duration: fact('Dauer'), language: fact('Sprache'), audience: content.audience,
     // Date entries read "Online-Teilnahme · 09:00 ..." or "..., online"; the FAQ text itself must not count.
     online: /Online Live/.test(format) || /Online-Teilnahme ·|, online</.test(main),
-    hasDates: /<h2[^>]*>Starttermine und Preise<\/h2>/.test(main),
+    // The heading is also there when the section only says "auf Anfrage".
+    hasDates: page.rows.length > 0, vendorDuration: page.vendorDuration,
   };
   // Only the visible FAQ inside <main>; updateSchema copies the answers into the FAQPage data.
   return html.replace(/<main[\s\S]*<\/main>/, (main) => main.replace(/(<summary>)([^<]+)(<\/summary>\s*<p>)([^<]*)(<\/p>)/g, (m, a, q, b, old, c) => {
@@ -650,6 +662,16 @@ for (const name of fs.readdirSync('kurse').filter((f) => f.endsWith('.html'))) {
 apply('index.html', enhanceHome);
 apply('kursangebote.html', enhanceCatalog);
 for (const name of CITY_FILES) apply(name, (html) => enhanceCity(html, name, today));
+for (const name of FIXES.LIST_PAGES) apply(name, FIXES.fixText);
+// Runs after the course pages, so the cards take over their final duration.
+const courseDuration = (slug) => {
+  if (!INDEXABLE.has(slug)) return null;
+  const value = text(fs.readFileSync(path.join('kurse', `${slug}.html`), 'utf8').match(/<div class="course-hero-meta">\s*<span>([\s\S]*?)<\/span>/)?.[1] || '');
+  return /^\d+ Tage?$/.test(value) ? value : null;
+};
+for (const name of ['kurskatalog.html', ...fs.readdirSync('trainings').filter((f) => /^(brand|thema)-.+\.html$|^advanced-search\.html$/.test(f)).map((f) => `trainings/${f}`)]) {
+  apply(name, (html) => FIXES.fixCards(html, courseDuration));
+}
 for (const name of TOPIC_FILES) apply(name, (html) => enhanceTopic(html, name));
 // Thin non-course pages stay reachable for visitors but out of the index and the sitemap.
 for (const name of NOINDEX_PAGES) apply(name, (html) => html.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${ROBOTS_NOINDEX}">`));

@@ -56,3 +56,7 @@ Owner rule, 2026-11-23: the site advertises only the own locations München, Nü
 ## Exam facts and titles
 
 Decided 2026-11-24: the indexable course pages show a "Prüfung und Kosten" block from `scripts/exam-facts.json`, rendered by `scripts/seo-exam-facts.cjs` in the enhancer. Every row comes from the linked vendor page; rows a source does not support stay out. Microsoft fees come from `https://learn.microsoft.com/en-us/credentials/exam-pricing.json` (Germany). Recheck about once a quarter and update `asOf`. MS-102 has no block (owner rule: only the end date). Indexable course titles carry "Schulung" within 60 characters; long names have overrides in `TITLE_OVERRIDES`.
+
+## Course page corrections
+
+Decided 2026-12-15: `scripts/seo-course-fixes.cjs` runs inside the enhancer and corrects the indexable course pages. Follow-up courses come from `scripts/related-courses.json`, because 129 of 144 links in the old block pointed to noindexed, mostly unrelated pages. A missing duration is filled in only when all published dates have the same length and do not contradict the Microsoft course page; otherwise the page shows "Dauer laut Microsoft". Catalogue and topic cards take the duration from the course page. Run `node --test scripts/seo-course-fixes.test.cjs` after the enhancer. When a course enters or leaves `index-policy.json` or its exam retires, update `related-courses.json`; the test fails otherwise.
