@@ -60,17 +60,23 @@ function publishedDays(rows) {
   return lengths.size === 1 && days ? days : null;
 }
 
-// Only fills in a duration the page does not know yet, and only if the dates do not contradict the vendor.
-function fixDuration(html, slug, rows) {
+// Duration the own catalogue (kursangebote.html) states for this course page, or null.
+function catalogDays(catalog, slug) {
+  const cards = (catalog.match(/<article class="verified-course"[\s\S]*?<\/article>/g) || []).filter((c) => c.includes(`"kurse/${slug}.html"`));
+  const days = new Set(cards.map((c) => Number(c.match(/\b(\d+) Tage? ·/)?.[1] || 0)));
+  const [only] = days;
+  return days.size === 1 && only ? only : null;
+}
+
+// Only fills in a duration the page does not know yet, from the dates or else the own catalogue, and
+// never against the vendor. It is not reset later, so the test compares it with the dates on every run.
+function fixDuration(html, slug, rows, catalog = '') {
   if (!html.includes(UNKNOWN)) return html;
-  const days = publishedDays(rows);
+  const days = rows.length ? publishedDays(rows) : catalogDays(catalog, slug);
   const vendor = VENDOR_DAYS[slug];
   if (!days || (vendor && vendor !== days)) return html;
   return html.split(UNKNOWN).join(dayLabel(days));
 }
-
-// Fact line for pages whose own duration stays open.
-const vendorDuration = (slug) => (VENDOR_DAYS[slug] ? dayLabel(VENDOR_DAYS[slug]) : null);
 
 function fixThemeBefore(html, slug) {
   const fix = THEME_FIXES[slug];
@@ -78,7 +84,7 @@ function fixThemeBefore(html, slug) {
   const [from, to] = fix;
   return html
     .replace(/(<p class="eyebrow">[^<|]*\| )([^<]*)(<\/p>)/, (m, a, theme, b) => (theme === from ? a + to + b : m))
-    .replace(/("about":\[[^\]]*?)"([^"]*)"(?=[^\]]*\])/g, (m) => m.split(`"${from}"`).join(`"${to}"`));
+    .replace(/"about":\[[^\]]*\]/g, (m) => `"about":${JSON.stringify([...new Set(JSON.parse(m.slice(8)).map((t) => (t === from ? to : t)))])}`);
 }
 
 // Caption and topic link follow the topic label in the hero.
@@ -117,4 +123,4 @@ function fixCards(html, durationOf) {
 // A search snippet should not open with a missing fact.
 const fixDescription = (html) => html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content="[^"]*?): Dauer auf Anfrage, /g, '$1: ');
 
-module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, fixCards, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays, vendorDuration};
+module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, catalogDays, fixCards, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays};

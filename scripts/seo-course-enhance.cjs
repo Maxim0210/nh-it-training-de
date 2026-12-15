@@ -350,7 +350,6 @@ function approvedCourse(html) {
 function summary(page) {
   const facts = [];
   if (page.duration && page.duration !== 'Dauer auf Anfrage') facts.push(`Dauer: ${page.duration}`);
-  else if (page.vendorDuration) facts.push(`Dauer laut Microsoft: ${page.vendorDuration}`);
   if (page.language) facts.push(`Sprache: ${page.language}`);
   if (page.form) facts.push(`Durchführung: ${page.form}`);
   if (page.examFact) facts.push(page.examFact);
@@ -467,14 +466,14 @@ function enhanceCourse(html, file) {
   const slug = file.replace(/\.html$/, '');
   const indexable = INDEXABLE.has(slug);
   html = FIXES.fixText(html);
-  if (indexable) html = FIXES.fixThemeBefore(FIXES.fixDuration(html, slug, upcoming(html, true)), slug);
+  if (indexable) html = FIXES.fixThemeBefore(FIXES.fixDuration(html, slug, upcoming(html, true), CATALOG), slug);
   const metaBlock = html.match(/<div class="course-hero-meta">([\s\S]*?)<\/div>/)?.[1];
   const title = text(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || '');
   const hero = html.match(/<p class="hero-text">([\s\S]*?)<\/p>/)?.[1].trim();
   if (!metaBlock || !title || !hero) { console.warn(`Skipped: ${file}`); return html; }
   const [duration, language, form] = [...metaBlock.matchAll(/<span>([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
   const theme = text(html.match(/<p class="eyebrow">([\s\S]*?)<\/p>/)?.[1] || '').split('|')[1]?.trim();
-  const page = {title, hero, duration, language, form, theme, rows: upcoming(html), examFact: examFact(title, file), vendorDuration: indexable ? FIXES.vendorDuration(slug) : null};
+  const page = {title, hero, duration, language, form, theme, rows: upcoming(html), examFact: examFact(title, file)};
 
   let out = html.replace(/\s*<!-- course-summary-start -->[\s\S]*?<!-- course-summary-end -->/, '');
   out = out.replace(/(<section class="detail-block compact-intro">)/, () => `<section class="detail-block compact-intro">\n            ${summary(page)}`);
@@ -599,7 +598,6 @@ const FAQ_RULES = [
     else if (f.online) parts.push(`Ja, der Kurs findet als Live-Training mit Trainer statt. Durchführung: ${f.format}.`);
     else parts.push(`Der Kurs ist als ${f.format} mit Trainer geplant. Ob eine Online-Teilnahme möglich ist, klären wir in der Beratung.`);
     if (f.duration && !/Anfrage/.test(f.duration)) parts.push(`Er dauert ${f.duration}.`);
-    else if (f.vendorDuration) parts.push(`Für den offiziellen Kurs gibt Microsoft ${f.vendorDuration} an.`);
     if (f.language) parts.push(`Kurssprache: ${f.language}.`);
     parts.push(f.hasDates ? 'Die nächsten Termine stehen oben unter „Starttermine und Preise“.' : 'Termine und Preise nennen wir auf Anfrage.');
     return parts.join(' ');
@@ -618,7 +616,7 @@ function applyCourseFaq(html, file, page) {
     // Date entries read "Online-Teilnahme · 09:00 ..." or "..., online"; the FAQ text itself must not count.
     online: /Online Live/.test(format) || /Online-Teilnahme ·|, online</.test(main),
     // The heading is also there when the section only says "auf Anfrage".
-    hasDates: page.rows.length > 0, vendorDuration: page.vendorDuration,
+    hasDates: page.rows.length > 0,
   };
   // Only the visible FAQ inside <main>; updateSchema copies the answers into the FAQPage data.
   return html.replace(/<main[\s\S]*<\/main>/, (main) => main.replace(/(<summary>)([^<]+)(<\/summary>\s*<p>)([^<]*)(<\/p>)/g, (m, a, q, b, old, c) => {
@@ -649,6 +647,7 @@ function applyOutcomes(html, file) {
   return html.replace(/(<h2>Was Sie nach dem Kurs besser können<\/h2>\s*<ul class="feature-list tight">\s*)[\s\S]*?(\s*<\/ul>)/, (m, a, b) => `${a}${items}${b}`);
 }
 
+const CATALOG = fs.readFileSync('kursangebote.html', 'utf8');
 const changed = [];
 function apply(file, transform) {
   const before = fs.readFileSync(file, 'utf8');
@@ -669,7 +668,7 @@ const courseDuration = (slug) => {
   const value = text(fs.readFileSync(path.join('kurse', `${slug}.html`), 'utf8').match(/<div class="course-hero-meta">\s*<span>([\s\S]*?)<\/span>/)?.[1] || '');
   return /^\d+ Tage?$/.test(value) ? value : null;
 };
-for (const name of ['kurskatalog.html', ...fs.readdirSync('trainings').filter((f) => /^(brand|thema)-.+\.html$|^advanced-search\.html$/.test(f)).map((f) => `trainings/${f}`)]) {
+for (const name of ['kurskatalog.html', ...CITY_FILES, ...fs.readdirSync('trainings').filter((f) => /^(brand|thema)-.+\.html$|^advanced-search\.html$/.test(f)).map((f) => `trainings/${f}`)]) {
   apply(name, (html) => FIXES.fixCards(html, courseDuration));
 }
 for (const name of TOPIC_FILES) apply(name, (html) => enhanceTopic(html, name));

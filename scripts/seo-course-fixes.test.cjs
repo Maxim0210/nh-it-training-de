@@ -9,7 +9,9 @@ const {indexable} = require('./index-policy.json');
 const root = path.join(__dirname, '..');
 const page = (slug) => fs.readFileSync(path.join(root, 'kurse', `${slug}.html`), 'utf8');
 const main = (html) => html.match(/<main[\s\S]*<\/main>/)[0];
-const RETIRED_EXAMS = ['ai-900', 'az-500', 'ms-102'];
+// Read from the enhancer, which runs on require and therefore cannot be imported.
+const RETIRED_EXAMS = [...fs.readFileSync(path.join(__dirname, 'seo-course-enhance.cjs'), 'utf8').matchAll(/^  '([a-z]+-\d+)': \{kind:/gm)].map((m) => m[1]);
+const CITY = fs.readdirSync(root).filter((f) => /^it-weiterbildung-online-.+\.html$/.test(f));
 
 test('publishedDays needs equal weekday blocks', () => {
   assert.equal(F.publishedDays([{start: '2026-12-14', end: '2026-12-17'}, {start: '2027-02-01', end: '2027-02-04'}]), 4);
@@ -25,6 +27,30 @@ test('fixDuration never overrides a known or contradicting duration', () => {
   assert.equal(F.fixDuration('<span>Dauer auf Anfrage</span>', 'x', rows), '<span>3 Tage</span>');
   assert.equal(F.fixDuration('<span>5 Tage</span>', 'x', rows), '<span>5 Tage</span>');
   assert.match(F.fixDuration('<span>Dauer auf Anfrage</span>', 'az-305-azure-solutions-architect-expert', rows), /Dauer auf Anfrage/);
+});
+
+test('retired exams were found in the enhancer', () => {
+  for (const code of ['ai-900', 'az-500', 'ms-102']) assert.ok(RETIRED_EXAMS.includes(code), code);
+});
+
+test('filled-in durations still match the published dates and the catalogue', () => {
+  const catalog = fs.readFileSync(path.join(root, 'kursangebote.html'), 'utf8');
+  const months = {Jan: 1, Feb: 2, Mär: 3, Apr: 4, Mai: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Okt: 10, Nov: 11, Dez: 12};
+  for (const slug of Object.keys(F.VENDOR_DAYS)) {
+    const html = main(page(slug));
+    const stated = Number(html.match(/<div class="course-hero-meta">\s*<span>(\d+) Tage?<\/span>/)?.[1]);
+    const rows = [...html.matchAll(/<time datetime="([\d-]+)">([^<]*)<\/time>/g)].map(([, start, label]) => {
+      const [, day, month] = [...label.matchAll(/(\d{1,2})\. ([A-Za-zä]{3})/g)].at(-1);
+      return {start, end: `${label.match(/20\d\d/g).at(-1)}-${String(months[month]).padStart(2, '0')}-${day.padStart(2, '0')}`};
+    });
+    assert.equal(stated, rows.length ? F.publishedDays(rows) : F.catalogDays(catalog, slug) ?? stated, slug);
+  }
+});
+
+test('topic label and JSON-LD topic agree on the corrected pages', () => {
+  for (const [slug, old] of [['aws-cloud-practitioner-essentials', 'Cloud und Azure'], ['aws-technical-essentials', 'Cloud und Azure'], ['comptia-cloud-plus', 'Cloud und Azure'], ['pl-900-power-platform-fundamentals', 'Data, Power BI und Python']]) {
+    assert.ok(!page(slug).match(/"about":\[[^\]]*\]/)[0].includes(`"${old}"`), slug);
+  }
 });
 
 test('every indexable page has related courses that are indexable and current', () => {
@@ -73,7 +99,7 @@ test('fixCards touches only cards of one course', () => {
 });
 
 test('catalogue and topic cards show the duration of the course page', () => {
-  const files = ['kurskatalog.html', ...fs.readdirSync(path.join(root, 'trainings')).filter((f) => /^(brand|thema)-/.test(f)).map((f) => `trainings/${f}`)];
+  const files = ['kurskatalog.html', ...CITY, ...fs.readdirSync(path.join(root, 'trainings')).filter((f) => /^(brand|thema)-/.test(f)).map((f) => `trainings/${f}`)];
   const known = (slug) => page(slug).match(/<div class="course-hero-meta">\s*<span>(\d+ Tage?)<\/span>/)?.[1];
   for (const file of files) {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
