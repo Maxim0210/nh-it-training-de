@@ -132,6 +132,7 @@ test('dates of courses with an owner duration have that length, on the page and 
     for (const html of [page(slug), ...cards]) {
       const labels = [...html.matchAll(/<li data-course-start[^>]*>[\s\S]*?<time[^>]*>([^<]+)</g)].map((m) => m[1]);
       assert.ok(labels.length, slug);
+      assert.equal(new Set(labels).size, labels.length, `${slug}: date shown twice`);
       for (const label of labels) {
         const [, from, month, to, endMonth] = label.match(/^(\d+)\. (\S+) - (\d+)\. (\S+)/);
         assert.equal(month, endMonth, label);

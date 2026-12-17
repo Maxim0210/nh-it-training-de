@@ -471,7 +471,7 @@ function updateSchema(html, page, file) {
 function enhanceCourse(html, file) {
   const slug = file.replace(/\.html$/, '');
   const indexable = INDEXABLE.has(slug);
-  html = FIXES.dropOtherLengths(FIXES.fixText(html), slug, rowDays);
+  html = FIXES.setOwnerLength(FIXES.fixText(html), slug, rowDays);
   if (indexable) html = FIXES.fixThemeBefore(FIXES.fixDuration(html, slug, upcoming(html, true), CATALOG), slug);
   const metaBlock = html.match(/<div class="course-hero-meta">([\s\S]*?)<\/div>/)?.[1];
   const title = text(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || '');
@@ -665,7 +665,7 @@ for (const name of fs.readdirSync('kurse').filter((f) => f.endsWith('.html'))) {
   apply(path.posix.join('kurse', name), (html) => enhanceCourse(html, name));
 }
 apply('index.html', enhanceHome);
-apply('kursangebote.html', (html) => FIXES.dropOtherLengthsInCatalog(enhanceCatalog(html), rowDays));
+apply('kursangebote.html', (html) => FIXES.setOwnerLengthInCatalog(enhanceCatalog(html), rowDays));
 for (const name of CITY_FILES) apply(name, (html) => enhanceCity(html, name, today));
 for (const name of FIXES.LIST_PAGES) apply(name, FIXES.fixText);
 // Runs after the course pages, so the cards take over their final duration.
