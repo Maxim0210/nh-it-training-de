@@ -148,4 +148,19 @@ function fillDescription(html) {
   return html.replace(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*"/g, (m, start) => `${start}${next}"`);
 }
 
-module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, catalogDays, fixCards, fillDescription, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays};
+// Owner decision, 2026-12-17: AZ-104 is a 4-day course. The source also lists 5-day dates; they are not shown.
+const OWNER_DAYS = {'az-104-microsoft-azure-administrator': 4};
+// rowDays(start, label) returns the length of a date row in days, or null when it cannot be read.
+const dropOtherLengths = (html, slug, rowDays) => (OWNER_DAYS[slug]
+  ? html.replace(/<li data-course-start="(\d{4}-\d{2}-\d{2})"[^>]*>[\s\S]*?<\/li>/g, (row, start) => {
+    const days = rowDays(start, row.match(/<time[\s\S]*?<\/time>/)?.[0] || '');
+    return days && days !== OWNER_DAYS[slug] ? '' : row;
+  })
+  : html);
+// Same rule for the catalogue cards that link to these course pages.
+const dropOtherLengthsInCatalog = (html, rowDays) => html.replace(/<article class="verified-course"[\s\S]*?<\/article>/g, (card) => {
+  const slug = Object.keys(OWNER_DAYS).find((key) => card.includes(`"kurse/${key}.html"`));
+  return slug ? dropOtherLengths(card, slug, rowDays) : card;
+});
+
+module.exports = {LIST_PAGES, RELATED, UNKNOWN, VENDOR_DAYS, OWNER_DAYS, catalogDays, dropOtherLengths, dropOtherLengthsInCatalog, fixCards, fillDescription, fixDescription, fixDuration, fixRelated, fixText, fixTheme, fixThemeBefore, publishedDays};

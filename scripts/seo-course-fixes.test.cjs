@@ -122,3 +122,21 @@ test('descriptions of indexable pages are unique, long enough and repeat the dur
     if (said && shown) assert.equal(said, shown, slug);
   }
 });
+
+test('dates of courses with an owner duration have that length, on the page and in the catalogue', () => {
+  const catalog = fs.readFileSync(path.join(root, 'kursangebote.html'), 'utf8').match(/<article class="verified-course"[\s\S]*?<\/article>/g);
+  for (const [slug, days] of Object.entries(F.OWNER_DAYS)) {
+    assert.match(page(slug), new RegExp(`<li>Dauer: ${days} Tage</li>`));
+    const cards = catalog.filter((c) => c.includes(`"kurse/${slug}.html"`));
+    assert.ok(cards.length, slug);
+    for (const html of [page(slug), ...cards]) {
+      const labels = [...html.matchAll(/<li data-course-start[^>]*>[\s\S]*?<time[^>]*>([^<]+)</g)].map((m) => m[1]);
+      assert.ok(labels.length, slug);
+      for (const label of labels) {
+        const [, from, month, to, endMonth] = label.match(/^(\d+)\. (\S+) - (\d+)\. (\S+)/);
+        assert.equal(month, endMonth, label);
+        assert.equal(to - from + 1, days, label);
+      }
+    }
+  }
+});

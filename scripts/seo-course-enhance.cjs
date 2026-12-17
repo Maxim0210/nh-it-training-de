@@ -299,6 +299,12 @@ function rowEnd(start, label) {
   return end >= start ? end : null;
 }
 
+// Length of a date row in days, read from its start date and visible label.
+function rowDays(start, label) {
+  const end = rowEnd(start, text(label));
+  return end ? Math.round((Date.parse(`${end}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 864e5) + 1 : null;
+}
+
 function upcoming(html, includePast = false) {
   const rows = [];
   for (const [, start, body] of html.matchAll(/<li data-course-start="(\d{4}-\d{2}-\d{2})"[^>]*>([\s\S]*?)<\/li>/g)) {
@@ -465,7 +471,7 @@ function updateSchema(html, page, file) {
 function enhanceCourse(html, file) {
   const slug = file.replace(/\.html$/, '');
   const indexable = INDEXABLE.has(slug);
-  html = FIXES.fixText(html);
+  html = FIXES.dropOtherLengths(FIXES.fixText(html), slug, rowDays);
   if (indexable) html = FIXES.fixThemeBefore(FIXES.fixDuration(html, slug, upcoming(html, true), CATALOG), slug);
   const metaBlock = html.match(/<div class="course-hero-meta">([\s\S]*?)<\/div>/)?.[1];
   const title = text(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || '');
@@ -659,7 +665,7 @@ for (const name of fs.readdirSync('kurse').filter((f) => f.endsWith('.html'))) {
   apply(path.posix.join('kurse', name), (html) => enhanceCourse(html, name));
 }
 apply('index.html', enhanceHome);
-apply('kursangebote.html', enhanceCatalog);
+apply('kursangebote.html', (html) => FIXES.dropOtherLengthsInCatalog(enhanceCatalog(html), rowDays));
 for (const name of CITY_FILES) apply(name, (html) => enhanceCity(html, name, today));
 for (const name of FIXES.LIST_PAGES) apply(name, FIXES.fixText);
 // Runs after the course pages, so the cards take over their final duration.
