@@ -86,9 +86,20 @@ async function main() {
       await page.setViewportSize({width,height:1000});
       await page.locator('.upcoming-section').scrollIntoViewIfNeeded();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'home overflow');
-      assert.equal(await page.locator('.webinar-image').evaluate(img=>img.complete&&img.naturalWidth>0),true);
-      assert.equal(await page.locator('[data-webinar] a').getAttribute('href'),'https://kurzlinks.de/i9y3');
-      assert.equal(await page.locator('[data-webinar]').getAttribute('data-expires'),'2026-12-09T12:00:00+01:00');
+      // The webinar changes with the daily update: check its shape, not one fixed event.
+      for(const img of await page.locator('.webinar-image').all())assert.equal(await img.evaluate(img=>img.complete&&img.naturalWidth>0),true);
+      assert.ok(await page.locator('[data-webinar]').count()<=1,'one webinar at most');
+      for(const item of await page.locator('[data-webinar]').all()){
+        const href=new URL(await item.locator('a').getAttribute('href'));
+        assert.ok(href.protocol==='https:'&&['events.teams.microsoft.com','www.newhorizons.de','newhorizons.de','kurzlinks.de'].includes(href.hostname),'webinar link host');
+        assert.ok(!href.href.includes('amp;'),'webinar link is not double-escaped');
+        const title=(await item.locator('h3').textContent()).trim();
+        assert.ok(title.length>=3&&!/&#?\w+;/.test(title),'webinar title');
+        const expires=await item.getAttribute('data-expires');
+        assert.match(expires,/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:00\+0[12]:00$/);
+        assert.equal(await item.locator('time').getAttribute('datetime'),expires);
+        assert.ok(Date.parse(expires)-Date.now()<200*864e5,'webinar date within 200 days');
+      }
       await page.screenshot({path:`.qa/webinar-${width}.png`,fullPage:false});
     }
     assert.deepEqual(failures, []);
