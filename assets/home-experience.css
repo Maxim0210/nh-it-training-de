@@ -173,3 +173,36 @@
 }
 @media (max-width: 480px) { .home-course-links { grid-template-columns: 1fr; gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .entry-options > a { transition: none; } }
+
+/* Homepage overview 2026-12-18: sections follow the document order, fewer and shorter blocks. */
+.homepage main > .section { order: 10; }
+.homepage .upcoming-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.homepage .webinar-feature { height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 28px; padding: 18px 24px; }
+.homepage .webinar-topline { width: auto; gap: 16px; }
+.homepage .upcoming-grid .webinar-feature h3 { max-width: none; margin: 0; font-size: 21px; }
+.homepage .webinar-feature > p { margin: 0; }
+.homepage .webinar-feature .button { margin: 0 0 0 auto; }
+.homepage .course-start-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; max-height: none; overflow: visible; }
+.homepage .advice-offer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.homepage .advice-offer-grid article + article { padding-left: 32px; }
+.homepage .training-model-card { display: block; }
+.homepage .model-card-body { min-height: 0; }
+@media (max-width: 1000px) {
+  .homepage .advice-offer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .homepage .advice-offer-grid article + article { border-left: 0; border-top: 1px solid #cbdfe4; padding: 24px 0 0; }
+}
+@media (max-width: 760px) {
+  .homepage .webinar-feature { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px; }
+  .homepage .webinar-feature .button { margin: 6px 0 0; }
+  .homepage .course-start-list { grid-template-columns: minmax(0, 1fr); }
+  .homepage .training-model-grid { gap: 10px; }
+}
+@media (max-width: 480px) {
+  .homepage .home-course-links { gap: 10px; }
+  .homepage .home-course-links small { display: none; }
+}
+.homepage .advice-offer-grid .button { order: 2; }
+.homepage .advice-offer-grid small { order: 1; margin: 0 0 12px; }
+@media (min-width: 761px) {
+  .homepage .training-model-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
